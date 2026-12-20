@@ -1,10 +1,30 @@
 name: gitStream workflow automation
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-  check_suite:
-    types: [completed]
+  workflow_dispatch:
+    inputs:
+      client_payload:
+        description: "The Client payload"
+        required: true
+      full_repository:
+        description: "The repository name including owner"
+        required: true
+      head_ref:
+        description: "The head sha"
+        required: true
+      base_ref:
+        description: "The base ref"
+        required: true
+      installation_id:
+        description: "The installation id"
+        required: false
+      resolver_url:
+        description: "The resolver url to pass results to"
+        required: true
+      resolver_token:
+        description: "Optional resolver token"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -20,5 +40,12 @@ jobs:
     steps:
       - name: Evaluate gitStream Rules
         uses: linear-b/gitstream-github-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: rules-engine
+        with:
+          full_repository: ${{ github.event.inputs.full_repository }}
+          head_ref: ${{ github.event.inputs.head_ref }}
+          base_ref: ${{ github.event.inputs.base_ref }}
+          client_payload: ${{ github.event.inputs.client_payload }}
+          installation_id: ${{ github.event.inputs.installation_id }}
+          resolver_url: ${{ github.event.inputs.resolver_url }}
+          resolver_token: ${{ github.event.inputs.resolver_token }}
