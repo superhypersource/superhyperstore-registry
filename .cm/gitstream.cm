@@ -1,0 +1,44 @@
+# -*- mode: yaml -*-
+manifest:
+  version: 1.0
+
+automations:
+  # Label PRs that only add/update app manifests in apps/
+  label_app_submission:
+    if:
+      - {{ files | match(regex=r/^apps\/.*\.json$/) | every }}
+    run:
+      - action: add-label@v1
+        args:
+          label: "app-submission"
+
+  # Route sponsor or CI/workflow edits to maintainer review
+  require_maintainer_review_for_infra:
+    if:
+      - {{ files | match(regex=r/^(sponsors\.json|\.github\/|\.cm\/|schema\/|scripts\/)/) | some }}
+    run:
+      - action: add-label@v1
+        args:
+          label: "infra-review-required"
+      - action: request-changes@v1
+        args:
+          comment: "Changes to sponsors.json, schema, scripts, or CI workflows require manual maintainer approval."
+
+  # Auto-approve & auto-merge clean app manifest PRs once CI checks pass
+  auto_merge_verified_app:
+    if:
+      - {{ files | match(regex=r/^apps\/[a-z0-9._-]+\.json$/) | every }}
+      - {{ pr.checks | all(status='completed', conclusion='success') }}
+      - {{ not has.infra_changes }}
+    run:
+      - action: add-label@v1
+        args:
+          label: "verified-auto-merge"
+      - action: approve@v1
+      - action: merge@v1
+        args:
+          wait_for_all_checks: true
+          squash_on_merge: true
+
+has:
+  infra_changes: {{ files | match(regex=r/^(sponsors\.json|\.github\/|\.cm\/|schema\/|scripts\/)/) | some }}

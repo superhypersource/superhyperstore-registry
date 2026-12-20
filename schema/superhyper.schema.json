@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superhypersource.github.io/superhyperstore-registry/schema/superhyper.schema.json",
+  "title": "SuperHyperStore App Manifest v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "package_id",
+    "version",
+    "type",
+    "runtime_track",
+    "artifact_type",
+    "developer"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.2"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[A-Za-z0-9.-]+)?$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "utility-module",
+        "ai-tool",
+        "local-slm",
+        "developer-tool",
+        "media-tool",
+        "productivity"
+      ]
+    },
+    "runtime_track": {
+      "type": "string",
+      "enum": [
+        "native-android",
+        "capacitor-web",
+        "webview-only",
+        "proot-linux",
+        "local-slm",
+        "wine-box64"
+      ]
+    },
+    "source_builder": {
+      "type": "string",
+      "enum": [
+        "google-ai-studio",
+        "android-studio",
+        "gradle-cli",
+        "capacitor",
+        "custom"
+      ]
+    },
+    "artifact_type": {
+      "type": "string",
+      "enum": [".apk", ".html", ".zip", ".wasm", ".py", ".gguf", ".onnx", ".AppImage", ".exe"]
+    },
+    "repo_url": {
+      "type": "string",
+      "pattern": "^https://(github\\.com|codeberg\\.org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "release_tag": {
+      "type": "string",
+      "minLength": 1
+    },
+    "download_url": {
+      "type": "string",
+      "pattern": "^https://.*"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "min_ram_mb": {
+      "type": "integer",
+      "minimum": 256,
+      "maximum": 32768
+    },
+    "max_apk_mb": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "token_mode": {
+      "type": "string",
+      "enum": ["offline-logic", "local-slm", "byok", "hybrid"]
+    },
+    "ai_runtime_required": {
+      "type": ["string", "null"]
+    },
+    "permissions_reason": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 4 }
+    },
+    "connectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accepts_input": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "outputs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "android_actions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mcp_tools": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "developer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["github"],
+      "properties": {
+        "github": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$"
+        },
+        "upi_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+@[A-Za-z0-9]+$"
+        },
+        "sponsor_url": {
+          "type": "string",
+          "pattern": "^https://.*"
+        }
+      }
+    }
+  }
+}

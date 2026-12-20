@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1",
+  "provider": "superhyperstore-cdn",
+  "tracking": "none",
+  "updated_at": "2026-12-21T00:00:00Z",
+  "slots": [
+    {
+      "id": "sponsor-superhypersource-starter",
+      "placement": "home_featured",
+      "title": "Ship AI Studio Apps to APK in 2 Minutes",
+      "tagline": "Zero local Android Studio. Automated secret scan, SHA-256 verification, and 0% commission UPI tipping.",
+      "cta_label": "Use Starter Template",
+      "target_url": "https://github.com/superhypersource/superhyperstore-starter",
+      "badge": "Open Source",
+      "active": true,
+      "expires_at": "2027-12-31T23:59:59Z"
+    }
+  ]
+}

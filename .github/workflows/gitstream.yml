@@ -1,0 +1,24 @@
+name: gitStream workflow automation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  check_suite:
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+jobs:
+  gitStream:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    name: gitStream workflow automation
+    if: ${{ github.event.sender.login != 'linearb-gitstream[bot]' }}
+    steps:
+      - name: Evaluate gitStream Rules
+        uses: linear-b/gitstream-github-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

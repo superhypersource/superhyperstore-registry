@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.2",
+  "name": "SuperHyperStore Starter Sample",
+  "summary": "Reference offline-first native Android module shipped from the SuperHyperStore starter pipeline.",
+  "package_id": "app.superhyperstore.starter",
+  "version": "0.1.0",
+  "type": "utility-module",
+  "runtime_track": "native-android",
+  "source_builder": "google-ai-studio",
+  "artifact_type": ".apk",
+  "repo_url": "https://github.com/superhypersource/superhyperstore-starter",
+  "release_tag": "v0.1.0",
+  "min_ram_mb": 1024,
+  "max_apk_mb": 15,
+  "token_mode": "offline-logic",
+  "ai_runtime_required": null,
+  "permissions_reason": {},
+  "connectors": {
+    "accepts_input": ["text/plain"],
+    "outputs": ["text/plain"],
+    "android_actions": ["app.superhyperstore.action.RUN_SAMPLE"]
+  },
+  "developer": {
+    "github": "superhypersource"
+  }
+}
