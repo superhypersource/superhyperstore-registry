@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.2",
+  "name": "SuperHyperStore",
+  "summary": "Open-source app and AI module store built on Komi Store with pluggable runtimes and CDN registry.",
+  "package_id": "app.superhyperstore.android",
+  "version": "1.9.4",
+  "type": "developer-tool",
+  "runtime_track": "native-android",
+  "source_builder": "gradle-cli",
+  "artifact_type": ".apk",
+  "repo_url": "https://github.com/superhypersource/superhyperstore",
+  "min_ram_mb": 1024,
+  "max_apk_mb": 50,
+  "token_mode": "offline-logic",
+  "ai_runtime_required": null,
+  "developer": {
+    "github": "superhypersource"
+  }
+}
