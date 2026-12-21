@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recreate Any Open-Source App into an Android APK — SuperHyperStore + StitchOS Pocket</title>
+  <meta name="description" content="Pick any MIT, Apache-2.0, or CC-BY-4.0 open-source GitHub repo and compose your own lightweight Android APK recipe (stitch.recipe.json or superhyper.json) with strict SPDX license gating and 0% commission UPI tipping.">
+  <meta name="keywords" content="recreate open source app android apk, stitchos pocket, repostitch, superhyperstore, github repo to apk, spdx license gate, open source app builder">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://superhypersource.github.io/superhyperstore-registry/recreate.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SuperHyperStore">
+  <meta property="og:title" content="Recreate Any Open-Source App — StitchOS Pocket Studio">
+  <meta property="og:description" content="Select verified permissive 2026 open-source repos, check SPDX license safety, and generate a ready-to-build stitch.recipe.json or superhyper.json manifest.">
+  <meta property="og:url" content="https://superhypersource.github.io/superhyperstore-registry/recreate.html">
+  <meta property="og:image" content="https://superhypersource.github.io/superhyperstore-registry/assets/og-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10B981">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-2xl h-5xl flex items-center justify-between gap-lg">
+        <a href="./index.html" class="flex items-center gap-md hover:opacity-90">
+          <div class="w-3xl h-3xl rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </div>
+          <div class="flex items-baseline gap-sm">
+            <span class="font-headline text-title-lg text-on-surface">SuperHyperStore</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">StitchOS Remaker</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2xl" aria-label="Primary navigation">
+          <a href="./index.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Store Home</a>
+          <a href="./recreate.html" class="font-body text-body-sm text-primary">Recreate App</a>
+          <a href="./converter.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Universal Converter</a>
+          <a href="./demo/mobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Mobile Demo</a>
+        </nav>
+
+        <button id="download-recipe-top" type="button" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-lg py-sm hover:opacity-90 cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span class="font-label text-label-md">Download Recipe</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-2xl py-4xl flex flex-col gap-3xl">
+      <!-- Hero -->
+      <section class="flex flex-col gap-md max-w-3xl">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="font-mono text-mono-sm uppercase text-on-emerald-tint bg-emerald-tint border border-primary/30 px-sm py-xs rounded-sm">STITCHOS POCKET · REPOSTITCH</span>
+          <span class="font-mono text-mono-sm text-on-violet-tint bg-violet-tint border border-tertiary/30 px-sm py-xs rounded-sm">SPDX LICENSE SAFE</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance">
+          Recreate Your Own Android App from Any Open-Source Repo
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Pick any verified permissive GitHub repository below (or add your own <code>owner/repo</code>). Our SPDX gate automatically routes <strong>MIT / Apache-2.0 / CC-BY-4.0</strong> modules to <code>bundle</code> mode, keeps <strong>GPL / AGPL</strong> as external <code>ipc_link</code> companions, and blocks <strong>NOASSERTION</strong> repos — outputting a ready-to-build <code>stitch.recipe.json</code>.
+        </p>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+        <!-- Left 7 Cols: App Identity + Repo Picker -->
+        <div class="lg:col-span-7 flex flex-col gap-2xl">
+          <!-- Custom App Identity -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <div class="flex flex-col gap-xs">
+              <label for="remix-name" class="font-label text-label-md text-on-surface-variant">Your App Name</label>
+              <input id="remix-name" type="text" value="My Custom Stitch App" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="remix-id" class="font-label text-label-md text-on-surface-variant">Android Package ID</label>
+              <input id="remix-id" type="text" value="in.example.mycustomapp" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="remix-max-mb" class="font-label text-label-md text-on-surface-variant">APK Size Budget (MB)</label>
+              <input id="remix-max-mb" type="number" min="5" max="25" value="25" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="remix-upi" class="font-label text-label-md text-on-surface-variant">0% UPI Tip Handle (Optional)</label>
+              <input id="remix-upi" type="text" placeholder="yourname@upi" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <!-- Add Custom GitHub Repo -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+            <h2 class="font-headline text-title-md text-on-surface">Add Any GitHub Open-Source Repo</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-sm">
+              <input id="custom-repo" type="text" placeholder="owner/repo (e.g. AlexsJones/llmfit)" class="sm:col-span-6 bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <select id="custom-license" class="sm:col-span-3 bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="MIT">MIT</option>
+                <option value="Apache-2.0">Apache-2.0</option>
+                <option value="CC-BY-4.0">CC-BY-4.0</option>
+                <option value="GPL-3.0">GPL-3.0 (IPC)</option>
+                <option value="AGPL-3.0">AGPL-3.0 (IPC)</option>
+                <option value="NOASSERTION">NOASSERTION</option>
+              </select>
+              <button id="add-custom-btn" type="button" class="sm:col-span-3 bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm font-label text-label-md hover:border-primary cursor-pointer">
+                + Add Module
+              </button>
+            </div>
+            <p id="custom-feedback" class="font-mono text-mono-sm text-on-surface-variant" hidden></p>
+          </div>
+
+          <!-- Seed Catalog Selector -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface">Select Verified Open-Source Modules</h2>
+              <input id="seed-search" type="search" placeholder="Filter 19+ repos..." class="bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-xs font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div id="seed-list" class="grid grid-cols-1 sm:grid-cols-2 gap-sm"></div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Live stitch.recipe.json Output -->
+        <aside class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-lg overflow-hidden sticky top-5xl">
+          <div class="bg-surface-container-high border-b border-outline-variant px-xl py-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-md text-on-surface">stitch.recipe.json</span>
+              <span id="selected-count-badge" class="font-mono text-mono-sm text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm tabular-nums">3 MODULES</span>
+            </div>
+            <button id="copy-recipe-btn" type="button" class="inline-flex items-center gap-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-xs hover:text-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span>
+              <span class="font-mono text-mono-sm">Copy</span>
+            </button>
+          </div>
+
+          <pre class="p-xl overflow-x-auto max-h-[480px] font-mono text-mono-sm text-on-surface leading-relaxed"><code id="recipe-output"></code></pre>
+
+          <div class="border-t border-outline-variant bg-surface-container-low p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between font-mono text-mono-sm">
+              <span class="text-on-surface-variant">LICENSE GATE</span>
+              <span id="license-gate-status" class="text-primary">PASS · PERMISSIVE</span>
+            </div>
+            <div class="flex flex-wrap gap-sm">
+              <button id="download-recipe-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-md px-md py-sm font-label text-label-md hover:opacity-90 cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Download stitch.recipe.json</span>
+              </button>
+              <a href="https://github.com/1nsharma-labs/stitchos-pocket" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-xs bg-surface-container text-on-surface border border-border-strong rounded-md px-md py-sm font-label text-label-md hover:bg-surface-container-high">
+                <span>Open StitchOS Repo</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-[1200px] mx-auto px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <span class="font-mono text-mono-sm text-on-surface-variant">SuperHyperStore + StitchOS Pocket · superhypersource.github.io · Apache-2.0</span>
+        <div class="flex flex-wrap items-center gap-xl">
+          <a href="./index.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">home</a>
+          <a href="./converter.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">converter</a>
+          <a href="./demo/mobile.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">mobile store</a>
+          <a href="./sitemap.xml" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">sitemap.xml</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/store-data.js"></script>
+  <script>
+    (function () {
+      var dataApi = window.SuperHyperStoreData;
+      var esc = dataApi.escapeHtml;
+      var PERMISSIVE = new Set(["MIT", "Apache-2.0", "CC-BY-4.0", "BSD-3-Clause", "ISC"]);
+      var COPYLEFT = new Set(["GPL-3.0", "AGPL-3.0", "LGPL-3.0"]);
+
+      var catalogItems = [];
+      var selected = new Map();
+
+      function slugifyRepo(repo) {
+        return String(repo || "").split("/").pop().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+
+      function classifyMode(license) {
+        if (PERMISSIVE.has(license)) return "bundle";
+        if (COPYLEFT.has(license)) return "ipc_link";
+        return "blocked";
+      }
+
+      function buildRecipe() {
+        var name = document.getElementById("remix-name").value.trim() || "My Custom Stitch App";
+        var id = document.getElementById("remix-id").value.trim() || "in.example.mycustomapp";
+        var maxMb = Math.min(25, Math.max(5, Number(document.getElementById("remix-max-mb").value || 25)));
+        var upi = document.getElementById("remix-upi").value.trim();
+
+        var modules = Array.from(selected.values()).map(function (item) {
+          return {
+            id: slugifyRepo(item.repo),
+            repo: item.repo,
+            ref: "HEAD",
+            license: item.license,
+            mode: classifyMode(item.license),
+            role: item.role || "Open-source module"
+          };
+        });
+
+        var recipe = {
+          schema_version: "1.0",
+          id: id,
+          name: name,
+          version: "0.1.0",
+          license: "Apache-2.0",
+          base_shell: {
+            repo: "superhypersource/superhyperstore",
+            upstream: "komi-store/komi-store",
+            license: "Apache-2.0"
+          },
+          build_policy: {
+            target_abis: ["arm64-v8a"],
+            max_apk_mb: maxMb,
+            allow_bundle_licenses: ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "CC-BY-4.0"],
+            ipc_only_licenses: ["GPL-3.0", "AGPL-3.0", "LGPL-3.0"],
+            blocked_licenses: ["NOASSERTION", "UNLICENSED"],
+            bundle_heavy_model_weights: false
+          },
+          modules: modules
+        };
+        if (upi) recipe.developer = { upi_id: upi };
+
+        document.getElementById("recipe-output").textContent = JSON.stringify(recipe, null, 2);
+        document.getElementById("selected-count-badge").textContent = modules.length + (modules.length === 1 ? " MODULE" : " MODULES");
+
+        var hasBlocked = modules.some(function (m) { return m.mode === "blocked"; });
+        var hasIpc = modules.some(function (m) { return m.mode === "ipc_link"; });
+        var statusEl = document.getElementById("license-gate-status");
+        if (hasBlocked) {
+          statusEl.textContent = "BLOCKED · MISSING SPDX";
+          statusEl.className = "text-warning";
+        } else if (hasIpc) {
+          statusEl.textContent = "PASS · IPC EXTERNALIZED";
+          statusEl.className = "text-secondary";
+        } else {
+          statusEl.textContent = "PASS · PERMISSIVE";
+          statusEl.className = "text-primary";
+        }
+
+        return recipe;
+      }
+
+      function renderSeedList() {
+        var q = (document.getElementById("seed-search").value || "").toLowerCase().trim();
+        var host = document.getElementById("seed-list");
+        var filtered = catalogItems.filter(function (item) {
+          if (!q) return true;
+          return (item.repo + " " + (item.role || "") + " " + item.license).toLowerCase().indexOf(q) !== -1;
+        });
+
+        host.innerHTML = filtered.map(function (item) {
+          var isOn = selected.has(item.repo);
+          var badgeClass = PERMISSIVE.has(item.license)
+            ? "bg-emerald-tint text-on-emerald-tint border-primary/30"
+            : "bg-warning-tint text-on-warning-tint border-warning/30";
+          return [
+            '<button type="button" data-repo="' + esc(item.repo) + '" class="seed-toggle text-left rounded-md p-md border transition-colors duration-fast ' +
+              (isOn ? "bg-surface-container-high border-primary" : "bg-surface-container-low border-outline-variant hover:border-border-strong") +
+              ' flex flex-col gap-xs cursor-pointer">',
+            '  <div class="flex items-center justify-between gap-xs w-full">',
+            '    <span class="font-mono text-mono-sm text-on-surface truncate">' + esc(item.repo) + '</span>',
+            '    <span class="font-mono text-mono-sm border rounded-sm px-xs ' + badgeClass + ' shrink-0">' + esc(item.license) + '</span>',
+            '  </div>',
+            '  <span class="font-body text-body-sm text-on-surface-variant line-clamp-2">' + esc(item.role || "") + '</span>',
+            '</button>'
+          ].join("\n");
+        }).join("\n");
+
+        host.querySelectorAll(".seed-toggle").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var repo = btn.getAttribute("data-repo");
+            if (selected.has(repo)) {
+              selected.delete(repo);
+            } else {
+              var found = catalogItems.find(function (x) { return x.repo === repo; });
+              if (found) selected.set(repo, found);
+            }
+            renderSeedList();
+            buildRecipe();
+          });
+        });
+      }
+
+      async function init() {
+        try {
+          var res = await fetch("./catalog-seed.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var seed = await res.json();
+          catalogItems = (seed.verified_permissive || []).concat(seed.owned_reusable_modules || []);
+        } catch (_err) {
+          catalogItems = [
+            { repo: "1nsharma-labs/repostitch", license: "MIT", role: "Manifest-driven multi-repo composition engine" },
+            { repo: "wangzan101/Mika", license: "Apache-2.0", role: "On-device Android AI agent operating apps natively" },
+            { repo: "AlexsJones/llmfit", license: "MIT", role: "Hardware profiler matching RAM/CPU to runnable SLM" },
+            { repo: "Verlintas/NOIR", license: "MIT", role: "Android leak audit (permissions & trackers)" },
+            { repo: "1nsharma-labs/upi-pg", license: "MIT", role: "0% commission NPCI UPI payment intent generator" }
+          ];
+        }
+
+        // Pre-select 3 core starter modules (or ?repo= query param from index.html!)
+        var params = new URLSearchParams(window.location.search);
+        var preselect = params.get("repo");
+        if (preselect) {
+          var match = catalogItems.find(function (x) { return x.repo.toLowerCase() === preselect.toLowerCase(); });
+          if (match) selected.set(match.repo, match);
+          else selected.set(preselect, { repo: preselect, license: "MIT", role: "Selected open-source repo" });
+        }
+
+        ["1nsharma-labs/repostitch", "AlexsJones/llmfit", "1nsharma-labs/upi-pg"].forEach(function (r) {
+          var m = catalogItems.find(function (x) { return x.repo === r; });
+          if (m && selected.size < 4) selected.set(m.repo, m);
+        });
+
+        renderSeedList();
+        buildRecipe();
+      }
+
+      document.getElementById("add-custom-btn").addEventListener("click", function () {
+        var repo = document.getElementById("custom-repo").value.trim();
+        var lic = document.getElementById("custom-license").value;
+        var fb = document.getElementById("custom-feedback");
+        if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+          fb.hidden = false;
+          fb.textContent = "Enter a valid GitHub repo in owner/repo format.";
+          fb.className = "font-mono text-mono-sm text-warning";
+          return;
+        }
+        var mode = classifyMode(lic);
+        if (mode === "blocked") {
+          fb.hidden = false;
+          fb.textContent = "Blocked: NOASSERTION repos cannot be bundled into an Apache-2.0 APK.";
+          fb.className = "font-mono text-mono-sm text-warning";
+          return;
+        }
+        var entry = { repo: repo, license: lic, role: mode === "ipc_link" ? "External IPC companion only" : "Custom open-source module" };
+        if (!catalogItems.some(function (x) { return x.repo === repo; })) catalogItems.unshift(entry);
+        selected.set(repo, entry);
+        fb.hidden = false;
+        fb.textContent = "Added " + repo + " (" + lic + " → " + mode + ").";
+        fb.className = "font-mono text-mono-sm text-primary";
+        document.getElementById("custom-repo").value = "";
+        renderSeedList();
+        buildRecipe();
+      });
+
+      ["remix-name", "remix-id", "remix-max-mb", "remix-upi"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", buildRecipe);
+      });
+      document.getElementById("seed-search").addEventListener("input", renderSeedList);
+
+      document.getElementById("copy-recipe-btn").addEventListener("click", function () {
+        var text = document.getElementById("recipe-output").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        var lbl = this.querySelector("span:last-child");
+        if (lbl) {
+          lbl.textContent = "Copied";
+          setTimeout(function () { lbl.textContent = "Copy"; }, 1400);
+        }
+      });
+
+      function downloadRecipe() {
+        var recipe = buildRecipe();
+        dataApi.downloadJson("stitch.recipe.json", recipe);
+      }
+      document.getElementById("download-recipe-btn").addEventListener("click", downloadRecipe);
+      document.getElementById("download-recipe-top").addEventListener("click", downloadRecipe);
+
+      init();
+    })();
+  </script>
+</body>
+</html>

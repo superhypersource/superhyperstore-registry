@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShS Store — Updates &amp; Installed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col bg-surface border-x border-outline-variant">
+
+    <!-- SuperHyperStore Mobile Masthead -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <a href="../index.html" class="flex items-center gap-sm min-w-0">
+        <div class="w-3xl h-3xl rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">SuperHyperStore</h1>
+          <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">komi-store · v1.9.4-shs.1</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <a href="./search.html" aria-label="Search apps" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </a>
+        <button id="resync-btn" type="button" aria-label="Sync registry" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-primary border border-outline-variant rounded-md hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-5xl">
+      <!-- CDN Sync & Update All Bar -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs min-w-0">
+          <div class="flex items-center gap-xs">
+            <span class="inline-block w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-on-emerald-tint">apps.json SYNCED</span>
+          </div>
+          <span id="pending-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums">2 verified updates ready</span>
+        </div>
+        <button id="update-all-btn" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary rounded-md px-lg py-sm hover:opacity-90 transition-opacity duration-fast ease-fast cursor-pointer shrink-0">
+          <span class="font-label text-label-md">Update All</span>
+        </button>
+      </section>
+
+      <!-- Pending OTA Updates -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-headline text-title-md text-on-surface">Pending Updates</h2>
+
+        <div class="flex flex-col gap-md">
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-4xl h-4xl rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate">Komi Reader</h3>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.4.1 → 1.4.2 · 6.2 MB</span>
+                </div>
+              </div>
+              <button type="button" class="update-item-btn bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-md px-md py-xs font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-fast ease-fast cursor-pointer shrink-0">
+                Update
+              </button>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              SHA-256 verified via gitStream PR #419. Improves EPUB table rendering.
+            </p>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-4xl h-4xl rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-tertiary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate">Gemini Canvas Pad</h3>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0.9.0 → 0.9.1 · 3.1 MB</span>
+                </div>
+              </div>
+              <button type="button" class="update-item-btn bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-md px-md py-xs font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-fast ease-fast cursor-pointer shrink-0">
+                Update
+              </button>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Rebuilt with superhyperstore-starter v0.2 WebView offline cache.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Installed Apps -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface">Installed on Device</h2>
+          <span id="installed-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 APPS</span>
+        </div>
+
+        <div id="installed-list" class="bg-surface-container border border-outline-variant rounded-lg divide-y divide-outline-variant"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Updates Active) -->
+    <nav class="sticky bottom-0 z-20 bg-surface-container-low border-t border-outline-variant px-lg py-sm grid grid-cols-4 gap-xs" aria-label="Store navigation">
+      <a href="./mobile.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-md">Store</span>
+      </a>
+      <a href="./runtimes.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+        <span class="font-label text-label-md">Runtimes</span>
+      </a>
+      <a href="./updates.html" class="flex flex-col items-center gap-xs py-xs text-primary cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">system_update</span>
+        <span class="font-label text-label-md">Updates</span>
+      </a>
+      <a href="./tipping.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
+        <span class="font-label text-label-md">Tipping</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../js/store-data.js"></script>
+  <script>
+    (function () {
+      var dataApi = window.SuperHyperStoreData;
+      var esc = dataApi.escapeHtml;
+      var updateAll = document.getElementById("update-all-btn");
+      var itemBtns = document.querySelectorAll(".update-item-btn");
+      var summary = document.getElementById("pending-summary");
+
+      function syncPendingSummary() {
+        var remaining = 0;
+        itemBtns.forEach(function (b) {
+          if (b.textContent.trim() === "Update") remaining++;
+        });
+        if (summary) {
+          summary.textContent = remaining === 0 ? "All apps verified & up to date" : remaining + " verified updates ready";
+        }
+        if (updateAll) {
+          var lbl = updateAll.querySelector("span");
+          if (lbl) lbl.textContent = remaining === 0 ? "Up to Date" : "Update All";
+        }
+      }
+
+      if (updateAll) {
+        updateAll.addEventListener("click", function () {
+          itemBtns.forEach(function (b) { b.textContent = "Updated"; });
+          syncPendingSummary();
+        });
+      }
+
+      itemBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          btn.textContent = "Updated";
+          syncPendingSummary();
+        });
+      });
+
+      async function loadInstalled() {
+        var cat = await dataApi.loadCatalog("..");
+        var host = document.getElementById("installed-list");
+        var countEl = document.getElementById("installed-count");
+        if (!host) return;
+        host.innerHTML = cat.apps.slice(0, 4).map(function (app) {
+          return [
+            '<div class="p-lg flex items-center justify-between gap-md">',
+            '  <div class="flex flex-col gap-xs min-w-0">',
+            '    <span class="font-headline text-title-md text-on-surface truncate">' + esc(app.name) + '</span>',
+            '    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + esc(app.runtime_track) + ' · ' + esc(app.version) + '</span>',
+            '  </div>',
+            '  <a href="./app-detail.html?id=' + encodeURIComponent(app.package_id) + '" class="bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-xs font-label text-label-md hover:border-primary">Launch</a>',
+            '</div>'
+          ].join("\n");
+        }).join("\n");
+        if (countEl) countEl.textContent = Math.min(4, cat.apps.length) + " APPS";
+      }
+
+      loadInstalled();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "SuperHyperStore — Open-Source Android APK & AI App Store",
+  "short_name": "SuperHyperStore",
+  "description": "Free open-source Android APK store built on Komi Store (Apache-2.0). Download verified APKs, browse open-source apps, and recreate your own app from any GitHub repo using StitchOS Pocket.",
+  "start_url": "./demo/mobile.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "./assets/og-card.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

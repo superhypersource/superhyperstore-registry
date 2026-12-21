@@ -1,0 +1,24 @@
+# SuperHyperStore
+
+> Free, open-source Android APK & AI app store hosted on GitHub Pages (`github.io`) with zero trackers, 0% commission UPI tipping, and a built-in **Recreate Any Open-Source App** studio powered by StitchOS Pocket.
+
+## Key Links
+- Storefront & APK Download: https://superhypersource.github.io/superhyperstore-registry/
+- Recreate Any Open-Source App (StitchOS Recipe Builder): https://superhypersource.github.io/superhyperstore-registry/recreate.html
+- Universal Software-to-APK Converter: https://superhypersource.github.io/superhyperstore-registry/converter.html
+- Mobile Store Demo: https://superhypersource.github.io/superhyperstore-registry/demo/mobile.html
+- Live Apps Catalog JSON: https://superhypersource.github.io/superhyperstore-registry/apps.json
+- Verified 2026 Open-Source Seed Catalog: https://superhypersource.github.io/superhyperstore-registry/catalog-seed.json
+- Sponsors JSON (0% Tracking): https://superhypersource.github.io/superhyperstore-registry/sponsors.json
+- Android APK Releases: https://github.com/superhypersource/superhyperstore/releases
+- StitchOS Pocket Repository: https://github.com/1nsharma-labs/stitchos-pocket
+- AI-to-APK Starter Template: https://github.com/superhypersource/superhyperstore-starter
+
+## About
+SuperHyperStore (`app.superhyperstore.android`) is an Apache-2.0 fork of Komi Store (Kotlin Multiplatform + Compose Multiplatform) maintained by Aemy Intelligence Labs (`superhypersource` / `1nsharma-labs`). It uses GitHub Pages (`github.io`) instead of proprietary servers or `.com` ad portals.
+
+## What Users Can Do
+1. Download and install signed, SHA-256 verified Android APKs directly from GitHub Releases.
+2. Browse open-source Android apps, local SLM tools, and 19 verified permissive 2026 GitHub repos (`MIT`, `Apache-2.0`, `CC-BY-4.0`).
+3. Recreate your own custom Android app from any open-source GitHub repo with strict SPDX license gating (`stitch.recipe.json` & `superhyper.json`).
+4. Support creators directly with 0% commission UPI tipping (`upi://pay`).

@@ -3,7 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SuperHyperStore — Open-Source AI &amp; App Store Built on Komi Store</title>
+  <title>SuperHyperStore — Free Open-Source Android APK Store &amp; AI App Remaker (github.io)</title>
+  <meta name="description" content="Download and install free open-source Android APKs directly from GitHub on SuperHyperStore (built on Komi Store, Apache-2.0). Hosted on github.io with zero trackers, 0% UPI tipping, and StitchOS Pocket to recreate your own app from any MIT or Apache-2.0 open-source repo.">
+  <meta name="keywords" content="SuperHyperStore, open source android app store, komi store fork, download android apk github, free foss apps, stitchos pocket, recreate open source app, local slm android, 0 commission upi">
+  <meta name="author" content="Aemy Intelligence Labs / superhypersource">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://superhypersource.github.io/superhyperstore-registry/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SuperHyperStore">
+  <meta property="og:title" content="SuperHyperStore — Open-Source Android APK Store &amp; App Remaker">
+  <meta property="og:description" content="Download signed Android APKs and open-source apps directly from GitHub Releases. Recreate your own custom app from any MIT / Apache-2.0 repo with StitchOS Pocket.">
+  <meta property="og:url" content="https://superhypersource.github.io/superhyperstore-registry/">
+  <meta property="og:image" content="https://superhypersource.github.io/superhyperstore-registry/assets/og-card.svg">
+  <meta property="og:image:alt" content="SuperHyperStore Open-Source Android APK Store and StitchOS Pocket">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SuperHyperStore — Open-Source Android APK Store">
+  <meta name="twitter:description" content="Free open-source Android APK store built on Komi Store. Hosted on github.io with zero tracking and a built-in open-source app remaker.">
+  <meta name="twitter:image" content="https://superhypersource.github.io/superhyperstore-registry/assets/og-card.svg">
+
+  <!-- PWA / Theme -->
+  <meta name="theme-color" content="#10B981">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/og-card.svg">
+
+  <!-- Google Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "SuperHyperStore",
+        "url": "https://superhypersource.github.io/superhyperstore-registry/",
+        "description": "Open-source Android APK store, GitHub CDN registry, and StitchOS Pocket app remaker hosted on github.io.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://superhypersource.github.io/superhyperstore-registry/demo/search.html?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "superhypersource",
+        "url": "https://github.com/superhypersource",
+        "sameAs": [
+          "https://github.com/superhypersource/superhyperstore",
+          "https://github.com/superhypersource/superhyperstore-registry",
+          "https://github.com/1nsharma-labs/stitchos-pocket"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SuperHyperStore",
+        "operatingSystem": "Android 8.0+",
+        "applicationCategory": "DeveloperApplication",
+        "softwareVersion": "1.9.4-shs.1",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "fileSize": "69.6MB",
+        "downloadUrl": "https://github.com/superhypersource/superhyperstore/releases/download/v1.9.4-shs.1/superhyperstore-android-preview.apk",
+        "url": "https://superhypersource.github.io/superhyperstore-registry/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is SuperHyperStore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SuperHyperStore is a free, open-source Android APK and AI app store built on Komi Store (Apache-2.0). It is hosted on GitHub Pages (github.io) with zero tracking, SHA-256 verification, and 0% commission UPI tipping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download and install open-source Android APKs directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can download signed Android APKs directly from GitHub Releases, verify their SHA-256 checksum, and install them on Android 8.0+ without Play Store lock-in or ads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I recreate my own app using any open-source repository?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open the StitchOS Remaker (recreate.html) to combine MIT, Apache-2.0, or CC-BY-4.0 GitHub repositories into your own custom stitch.recipe.json manifest with strict SPDX license gating and a 25 MB LiteMode APK target."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does SuperHyperStore use github.io instead of a .com domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using GitHub Pages (github.io) keeps hosting 100% free, transparent, Git-versioned, and censorship-resistant with zero ad-network trackers or centralized server costs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="./tailwind.config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,54 +139,34 @@
     <!-- Top Site Navigation -->
     <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
       <div class="max-w-[1200px] mx-auto px-2xl h-5xl flex items-center justify-between gap-lg">
-        <div class="flex items-center gap-md">
+        <a href="./index.html" class="flex items-center gap-md">
           <div class="w-3xl h-3xl rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
           </div>
           <div class="flex items-baseline gap-sm">
-            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SuperHyperStore</span>
-            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">by superhypersource</span>
+            <span class="font-headline text-title-lg text-on-surface">SuperHyperStore</span>
+            <span class="hidden sm:inline font-mono text-mono-sm text-on-surface-variant">github.io</span>
           </div>
-          <span
-            data-component-id="badge-numeric"
-            data-component-type="badge"
-            data-component-variant="numeric"
-            role="status"
-            class="hidden sm:inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant rounded-full px-sm py-xs tabular-nums"
-          >
-            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Apache-2.0</span>
+          <span role="status" class="hidden lg:inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant rounded-full px-sm py-xs tabular-nums">
+            <span class="font-mono text-mono-sm">Apache-2.0</span>
           </span>
-        </div>
+        </a>
 
-        <nav class="hidden md:flex items-center gap-2xl" aria-label="Primary navigation">
-          <a href="#endpoints" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-fast ease-fast" data-design-text-token="body-sm">CDN Registry</a>
-          <a href="#architecture" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-fast ease-fast" data-design-text-token="body-sm">Architecture</a>
-          <a href="#manifest" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-fast ease-fast" data-design-text-token="body-sm">superhyper.json v0.2</a>
-          <a href="./demo/mobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-fast ease-fast" data-design-text-token="body-sm">Mobile Demo</a>
+        <nav class="hidden md:flex items-center gap-xl" aria-label="Primary navigation">
+          <a href="#about" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">About</a>
+          <a href="#catalog" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Open-Source Apps</a>
+          <a href="./recreate.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Recreate App</a>
+          <a href="./converter.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Converter</a>
+          <a href="./demo/mobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Mobile Store</a>
         </nav>
 
-        <div class="flex items-center gap-md">
-          <a
-            href="https://github.com/superhypersource/superhyperstore-starter"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-xs font-mono text-mono-sm text-on-violet-tint bg-violet-tint border border-tertiary/30 rounded-sm px-sm py-xs hover:opacity-90 transition-opacity duration-fast ease-fast"
-            data-design-text-token="mono-sm"
-          >
-            Starter Kit
-          </a>
-          <a
-            data-component-id="button-primary"
-            data-component-type="button"
-            data-component-variant="primary"
-            href="https://github.com/superhypersource/superhyperstore/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-lg py-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-fast ease-fast cursor-pointer"
-          >
-            <span class="font-label text-label-md" data-design-text-token="label-md">Download APK</span>
-          </a>
-        </div>
+        <a
+          href="https://github.com/superhypersource/superhyperstore/releases/download/v1.9.4-shs.1/superhyperstore-android-preview.apk"
+          class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-lg py-sm hover:opacity-90 cursor-pointer shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span class="font-label text-label-md">Download APK</span>
+        </a>
       </div>
     </header>
 
@@ -87,106 +176,147 @@
         <div class="max-w-[1200px] mx-auto px-2xl py-5xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
           <div class="lg:col-span-8 flex flex-col gap-2xl">
             <div class="flex flex-wrap items-center gap-sm">
-              <span
-                data-component-id="badge-success"
-                data-component-type="badge"
-                data-component-variant="success"
-                role="status"
-                class="inline-flex items-center bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-sm px-sm py-xs"
-              >
-                <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">KOMI-STORE KMP FORK</span>
+              <span role="status" class="inline-flex items-center bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-sm px-sm py-xs">
+                <span class="font-mono text-mono-sm uppercase">KOMI-STORE KMP FORK · FREE &amp; OPEN SOURCE</span>
               </span>
-              <span
-                data-component-id="badge-runtime"
-                data-component-type="badge"
-                data-component-variant="status"
-                role="status"
-                class="inline-flex items-center bg-cyan-tint text-on-cyan-tint border border-secondary/25 rounded-sm px-sm py-xs"
-              >
-                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">RuntimeHostActivity v0.2</span>
+              <span role="status" class="inline-flex items-center bg-cyan-tint text-on-cyan-tint border border-secondary/25 rounded-sm px-sm py-xs">
+                <span class="font-mono text-mono-sm">HOSTED ON GITHUB.IO</span>
               </span>
             </div>
 
-            <h1 class="font-display text-display-hero text-on-surface text-balance" data-design-text-token="display-hero">
-              Open-Source AI &amp; App Store Built on Komi Store
+            <h1 class="font-display text-display-hero-mobile md:text-display-hero text-on-surface text-balance">
+              Download Open-Source Android APKs &amp; Recreate Your Own Apps
             </h1>
 
-            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
-              Ship Google AI Studio web apps, native Kotlin Multiplatform tools, and offline PRoot SLMs directly to Android. Backed by GitHub Pages CDN, gitStream PR auto-merge, and 0% commission UPI tipping.
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+              SuperHyperStore is a zero-tracker Android APK store built on Komi Store (Apache-2.0) and hosted transparently on <strong>github.io</strong>. Download verified open-source apps directly from GitHub, support creators with <strong>0% commission UPI</strong>, or remix any MIT / Apache-2.0 repo into your own custom APK with <strong>StitchOS Pocket</strong>.
             </p>
 
             <div class="flex flex-wrap items-center gap-lg">
-              <!-- COMPONENT: button-with-icon -->
               <a
-                data-component-id="button-with-icon"
-                data-component-type="button"
-                data-component-variant="with-icon"
-                href="https://github.com/superhypersource/superhyperstore/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-xl py-md hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-fast ease-fast cursor-pointer"
+                href="https://github.com/superhypersource/superhyperstore/releases/download/v1.9.4-shs.1/superhyperstore-android-preview.apk"
+                class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-xl py-md hover:opacity-90 cursor-pointer"
               >
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Android APK</span>
+                <span class="font-label text-label-lg">Download Android APK (v1.9.4)</span>
               </a>
 
-              <!-- COMPONENT: button-secondary -->
               <a
-                data-component-id="button-secondary"
-                data-component-type="button"
-                data-component-variant="secondary"
-                href="https://github.com/superhypersource/superhyperstore-starter"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-sm bg-surface-container text-on-surface border border-border-strong rounded-md px-xl py-md hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-fast ease-fast cursor-pointer"
+                href="./recreate.html"
+                class="inline-flex items-center justify-center gap-sm bg-surface-container text-on-surface border border-border-strong rounded-md px-xl py-md hover:bg-surface-container-high cursor-pointer"
               >
-                <span class="material-symbols-outlined text-title-lg text-tertiary" aria-hidden="true">bolt</span>
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Use AI-to-APK Starter</span>
+                <span class="material-symbols-outlined text-title-lg text-tertiary" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg">Recreate Any Open-Source App</span>
               </a>
 
               <a
                 href="./demo/mobile.html"
                 class="inline-flex items-center gap-xs font-mono text-mono-md text-secondary hover:underline"
-                data-design-text-token="mono-md"
               >
-                <span>Open Mobile Store Demo</span>
+                <span>Open Mobile Store</span>
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               </a>
             </div>
           </div>
 
-          <!-- Right-hand Release Telemetry Panel -->
-          <aside class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+          <!-- Release Telemetry Panel -->
+          <aside id="download-apk" class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
             <div class="flex items-center justify-between border-b border-outline-variant pb-md">
-              <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-design-text-token="mono-sm">RELEASE TELEMETRY</span>
-              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-emerald-tint" data-design-text-token="mono-sm">
+              <span class="font-mono text-mono-sm uppercase text-on-surface-variant">RELEASE TELEMETRY</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-emerald-tint">
                 <span class="inline-block w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
                 SIGNED APK
               </span>
             </div>
             <dl class="grid grid-cols-2 gap-lg">
               <div class="flex flex-col gap-xs">
-                <dt class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">CLIENT BUILD</dt>
-                <dd class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">v1.9.4-shs.1</dd>
+                <dt class="font-mono text-mono-sm text-on-surface-variant">CLIENT BUILD</dt>
+                <dd class="font-mono text-mono-md text-on-surface tabular-nums">v1.9.4-shs.1</dd>
               </div>
               <div class="flex flex-col gap-xs">
-                <dt class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">APK SIZE</dt>
-                <dd class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">69.6 MB</dd>
+                <dt class="font-mono text-mono-sm text-on-surface-variant">APK SIZE</dt>
+                <dd class="font-mono text-mono-md text-on-surface tabular-nums">69.6 MB</dd>
               </div>
               <div class="flex flex-col gap-xs">
-                <dt class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">PLATFORM FEE</dt>
-                <dd class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">0% UPI</dd>
+                <dt class="font-mono text-mono-sm text-on-surface-variant">PLATFORM FEE</dt>
+                <dd class="font-mono text-mono-md text-primary tabular-nums">0% UPI</dd>
               </div>
               <div class="flex flex-col gap-xs">
-                <dt class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SDK TRACKERS</dt>
-                <dd class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">0 bytes</dd>
+                <dt class="font-mono text-mono-sm text-on-surface-variant">SDK TRACKERS</dt>
+                <dd class="font-mono text-mono-md text-secondary tabular-nums">0 bytes</dd>
               </div>
             </dl>
-            <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
-              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">SHA-256 DIGEST</span>
-              <code class="font-mono text-mono-md text-on-surface truncate tabular-nums" title="f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31" data-design-text-token="mono-md">f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31</code>
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant">SHA-256 DIGEST</span>
+                <code class="font-mono text-mono-md text-on-surface truncate tabular-nums" title="f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31">f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31</code>
+              </div>
+              <button type="button" data-copy="f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31" aria-label="Copy SHA-256 checksum" class="copy-btn inline-flex items-center justify-center w-3xl h-3xl bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              </button>
             </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Android 8.0+ · Download APK → Allow Install from Browser → Verify SHA-256 → Launch.
+            </p>
           </aside>
+        </div>
+      </section>
+
+      <!-- About SuperHyperStore ("Apne Bare Me") -->
+      <section id="about" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-2xl py-5xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-md">
+            <span class="font-mono text-mono-sm uppercase text-primary">ABOUT SUPERHYPERSTORE</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance">
+              Built Like Komi Store — Open, Fast, and Hosted on github.io
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              SuperHyperStore is created by <strong>Aemy Intelligence Labs</strong> under the <code>superhypersource</code> &amp; <code>1nsharma-labs</code> open-source organizations. Instead of renting a `.com` ad-tech server, our entire app catalog, sponsor feed, and documentation live publicly on GitHub Pages (<code>github.io</code>) and GitHub Releases.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-primary">01 · DIRECT APKs</span>
+              <h3 class="font-headline text-title-md text-on-surface">Install Signed APKs Safely</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Every release comes straight from GitHub with SHA-256 digests and Anti-Slop secret scans.</p>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-secondary">02 · RECREATE &amp; REMIX</span>
+              <h3 class="font-headline text-title-md text-on-surface">Build Your Own App from OSS</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Combine MIT &amp; Apache-2.0 GitHub repos into one lean APK recipe using StitchOS Pocket.</p>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-tertiary">03 · MULTI-RUNTIME</span>
+              <h3 class="font-headline text-title-md text-on-surface">Android, Web, SLM &amp; More</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Universal RuntimeHostActivity routes APKs, AI Studio web exports, local SLMs, and desktop tools.</p>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <span class="font-mono text-mono-sm text-primary">04 · 0% COMMISSION</span>
+              <h3 class="font-headline text-title-md text-on-surface">Direct UPI Creator Support</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">100% of every tip goes directly to the open-source developer via native <code>upi://pay</code> intents.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Open-Source Apps & 19 Verified 2026 Repos Catalog -->
+      <section id="catalog" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-[1200px] mx-auto px-2xl py-5xl flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-end justify-between gap-lg">
+            <div class="flex flex-col gap-sm max-w-2xl">
+              <span class="font-mono text-mono-sm uppercase text-secondary">OPEN-SOURCE APP STORE &amp; STITCH CATALOG</span>
+              <h2 class="font-headline text-headline-lg text-on-surface">Download APKs or Remix Verified 2026 Repos</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Every repository below is permissive (<strong>MIT</strong>, <strong>Apache-2.0</strong>, or <strong>CC-BY-4.0</strong>) and safe to study, download, or compose into your own app.
+              </p>
+            </div>
+            <div class="flex items-center gap-sm">
+              <input id="catalog-filter-input" type="search" placeholder="Search apps or repos..." class="bg-surface-container text-on-surface placeholder:text-on-surface-variant border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <a href="./recreate.html" class="bg-primary text-on-primary rounded-md px-lg py-sm font-label text-label-md hover:opacity-90 shrink-0">Open Remaker</a>
+            </div>
+          </div>
+
+          <div id="verified-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg"></div>
         </div>
       </section>
 
@@ -195,338 +325,151 @@
         <div class="max-w-[1200px] mx-auto px-2xl py-2xl flex flex-col gap-lg">
           <div class="flex flex-wrap items-center justify-between gap-md">
             <div class="flex items-center gap-sm">
-              <span
-                data-component-id="badge-dot"
-                data-component-type="badge"
-                data-component-variant="dot"
-                role="status"
-                aria-label="CDN endpoints online"
-                class="inline-block w-sm h-sm rounded-full bg-primary"
-              ></span>
-              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Live GitHub Pages CDN Endpoints</h2>
+              <span role="status" aria-label="CDN endpoints online" class="inline-block w-sm h-sm rounded-full bg-primary"></span>
+              <h2 class="font-headline text-title-md text-on-surface">Live GitHub Pages CDN Endpoints</h2>
             </div>
-            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">superhypersource/superhyperstore-registry · edge cached</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">superhypersource/superhyperstore-registry · edge cached</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-mono text-mono-sm uppercase text-on-cyan-tint bg-cyan-tint px-sm py-xs rounded-sm w-fit">GET apps.json</span>
+                <a href="./apps.json" class="font-mono text-mono-sm text-on-surface hover:text-secondary truncate">/superhyperstore-registry/apps.json</a>
+              </div>
+              <button type="button" data-copy="https://superhypersource.github.io/superhyperstore-registry/apps.json" aria-label="Copy apps.json URL" class="copy-btn inline-flex items-center justify-center w-3xl h-3xl bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-mono text-mono-sm uppercase text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm w-fit">GET catalog-seed.json</span>
+                <a href="./catalog-seed.json" class="font-mono text-mono-sm text-on-surface hover:text-primary truncate">/superhyperstore-registry/catalog-seed.json</a>
+              </div>
+              <button type="button" data-copy="https://superhypersource.github.io/superhyperstore-registry/catalog-seed.json" aria-label="Copy catalog-seed.json URL" class="copy-btn inline-flex items-center justify-center w-3xl h-3xl bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+
+            <div class="bg-surface-container border border-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs min-w-0">
+                <span class="font-mono text-mono-sm uppercase text-on-violet-tint bg-violet-tint px-sm py-xs rounded-sm w-fit">GET sponsors.json</span>
+                <a href="./sponsors.json" class="font-mono text-mono-sm text-on-surface hover:text-tertiary truncate">/superhyperstore-registry/sponsors.json</a>
+              </div>
+              <button type="button" data-copy="https://superhypersource.github.io/superhyperstore-registry/sponsors.json" aria-label="Copy sponsors.json URL" class="copy-btn inline-flex items-center justify-center w-3xl h-3xl bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section (matches FAQPage JSON-LD) -->
+      <section id="faq" class="bg-surface">
+        <div class="max-w-[1200px] mx-auto px-2xl py-5xl flex flex-col gap-2xl">
+          <div class="flex flex-col gap-sm max-w-2xl">
+            <span class="font-mono text-mono-sm uppercase text-primary">FAQ</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">Frequently Asked Questions</h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
-            <!-- apps.json endpoint -->
-            <div class="bg-surface-container border border-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
-              <div class="flex flex-col gap-xs min-w-0">
-                <div class="flex items-center gap-sm">
-                  <span class="font-mono text-mono-sm uppercase text-on-cyan-tint bg-cyan-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">GET apps.json</span>
-                  <span class="font-mono text-mono-sm text-on-emerald-tint tabular-nums" data-design-text-token="mono-sm">200 OK · JSON</span>
-                </div>
-                <a href="./apps.json" class="font-mono text-mono-md text-on-surface hover:text-secondary truncate" data-design-text-token="mono-md">https://superhypersource.github.io/superhyperstore-registry/apps.json</a>
-              </div>
-              <button
-                data-component-id="button-icon"
-                data-component-type="button"
-                data-component-variant="icon"
-                type="button"
-                data-copy="https://superhypersource.github.io/superhyperstore-registry/apps.json"
-                aria-label="Copy apps.json URL"
-                class="copy-btn inline-flex items-center justify-center w-3xl h-3xl bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer shrink-0"
-              >
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
-              </button>
-            </div>
-
-            <!-- sponsors.json endpoint -->
-            <div class="bg-surface-container border border-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
-              <div class="flex flex-col gap-xs min-w-0">
-                <div class="flex items-center gap-sm">
-                  <span class="font-mono text-mono-sm uppercase text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">GET sponsors.json</span>
-                  <span class="font-mono text-mono-sm text-on-emerald-tint tabular-nums" data-design-text-token="mono-sm">200 OK · JSON</span>
-                </div>
-                <a href="./sponsors.json" class="font-mono text-mono-md text-on-surface hover:text-primary truncate" data-design-text-token="mono-md">https://superhypersource.github.io/superhyperstore-registry/sponsors.json</a>
-              </div>
-              <button
-                data-component-id="button-icon"
-                data-component-type="button"
-                data-component-variant="icon"
-                type="button"
-                data-copy="https://superhypersource.github.io/superhyperstore-registry/sponsors.json"
-                aria-label="Copy sponsors.json URL"
-                class="copy-btn inline-flex items-center justify-center w-3xl h-3xl bg-surface-container-high text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer shrink-0"
-              >
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4-Card Architecture Grid -->
-      <section id="architecture" class="border-b border-outline-variant bg-surface">
-        <div class="max-w-[1200px] mx-auto px-2xl py-5xl flex flex-col gap-3xl">
-          <div class="flex flex-col gap-sm max-w-2xl">
-            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Zero-Bloat Store Architecture</h2>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Built for autonomous developer publishing without centralized gatekeepers, ad networks, or revenue cuts.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2xl items-stretch">
-            <!-- Card 1 -->
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="outlined"
-              class="h-full bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md"
-            >
-              <header class="flex items-center justify-between gap-sm">
-                <div class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-surface-container-high border border-outline-variant text-primary">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
-                </div>
-                <span class="font-mono text-mono-sm uppercase text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">GITSTREAM CI</span>
-              </header>
-              <div class="flex flex-col gap-xs">
-                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Git-Backed Registry + gitStream Auto-Merge</h3>
-                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Every release opens a PR against superhyperstore-registry. gitStream rules verify SHA-256 digests, APK signatures, and superhyper.json schemas before auto-merging to GitHub Pages.
-                </p>
-              </div>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <h3 class="font-headline text-title-md text-on-surface">What is SuperHyperStore?</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">SuperHyperStore is a free, open-source Android APK and AI app store built on Komi Store (Apache-2.0). It is hosted on GitHub Pages (github.io) with zero tracking, SHA-256 verification, and 0% commission UPI tipping.</p>
             </article>
-
-            <!-- Card 2 -->
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="outlined"
-              class="h-full bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md"
-            >
-              <header class="flex items-center justify-between gap-sm">
-                <div class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-surface-container-high border border-outline-variant text-tertiary">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
-                </div>
-                <span class="font-mono text-mono-sm uppercase text-on-violet-tint bg-violet-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">AI-TO-APK</span>
-              </header>
-              <div class="flex flex-col gap-xs">
-                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Google AI Studio Native APK Pipeline</h3>
-                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Drop an exported Google AI Studio app into superhyperstore-starter. GitHub Actions bundles assets, injects RuntimeHostActivity, signs the APK, and publishes a store-ready release in 2 minutes.
-                </p>
-              </div>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <h3 class="font-headline text-title-md text-on-surface">Can I download and install open-source Android APKs directly?</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Yes. You can download signed Android APKs directly from GitHub Releases, verify their SHA-256 checksum, and install them on Android 8.0+ without Play Store lock-in or ads.</p>
             </article>
-
-            <!-- Card 3 -->
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="outlined"
-              class="h-full bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md"
-            >
-              <header class="flex items-center justify-between gap-sm">
-                <div class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-surface-container-high border border-outline-variant text-secondary">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
-                </div>
-                <span class="font-mono text-mono-sm uppercase text-on-cyan-tint bg-cyan-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">MULTI-RUNTIME</span>
-              </header>
-              <div class="flex flex-col gap-xs">
-                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Universal RuntimeHostActivity for Android/WebView/PRoot-SLM/Wine</h3>
-                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  One host shell routes packages across native-android, hardened webview-only, offline PRoot local-slm inference, or pluggable Wine/Box64 containers with explicit RAM ceilings.
-                </p>
-              </div>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <h3 class="font-headline text-title-md text-on-surface">Can I recreate my own app using any open-source repository?</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Yes. Open the StitchOS Remaker (<a href="./recreate.html" class="text-primary hover:underline">recreate.html</a>) to combine MIT, Apache-2.0, or CC-BY-4.0 GitHub repositories into your own custom <code>stitch.recipe.json</code> manifest with strict SPDX license gating and a 25 MB LiteMode APK target.</p>
             </article>
-
-            <!-- Card 4 -->
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="outlined"
-              class="h-full bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md"
-            >
-              <header class="flex items-center justify-between gap-sm">
-                <div class="inline-flex items-center justify-center w-3xl h-3xl rounded-md bg-surface-container-high border border-outline-variant text-primary">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
-                </div>
-                <span class="font-mono text-mono-sm uppercase text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">0% COMMISSION</span>
-              </header>
-              <div class="flex flex-col gap-xs">
-                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Zero-Tracking Self-Hosted Sponsors + 0% UPI Tipping</h3>
-                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-                  Static sponsors.json cards fund infrastructure with zero telemetry or behavioral cookies, while developers receive 100% of user tips via direct UPI intent links.
-                </p>
-              </div>
+            <article class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-sm">
+              <h3 class="font-headline text-title-md text-on-surface">Why does SuperHyperStore use github.io instead of a .com domain?</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Using GitHub Pages (<code>github.io</code>) keeps hosting 100% free, transparent, Git-versioned, and censorship-resistant with zero ad-network trackers or centralized server costs.</p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Interactive superhyper.json v0.2 Manifest Section -->
-      <section id="manifest" class="bg-surface-container-low">
-        <div class="max-w-[1200px] mx-auto px-2xl py-5xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-start">
-          <div class="lg:col-span-5 flex flex-col gap-lg">
-            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Interactive superhyper.json v0.2 Manifest</h2>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-              Declare package identity, runtime track, RAM budget, SHA-256 verification, and optional UPI tipping handle in a single declarative manifest.
-            </p>
-            <div class="flex flex-col gap-sm">
-              <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-design-text-token="mono-sm">SELECT RUNTIME PRESET</span>
-              <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Manifest runtime presets">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  data-preset="native-android"
-                  class="manifest-tab bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm font-mono text-mono-md transition-colors duration-fast ease-fast cursor-pointer"
-                >
-                  native-android
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-preset="webview-only"
-                  class="manifest-tab bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
-                >
-                  webview-only
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-preset="local-slm"
-                  class="manifest-tab bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
-                >
-                  local-slm
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
-            <div class="bg-surface-container-high border-b border-outline-variant px-xl py-md flex items-center justify-between gap-md">
-              <div class="flex items-center gap-md">
-                <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">superhyper.json</span>
-                <span class="font-mono text-mono-sm text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm" data-design-text-token="mono-sm">SCHEMA v0.2 · VALID</span>
-              </div>
-              <button
-                type="button"
-                id="copy-manifest-btn"
-                class="inline-flex items-center gap-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-xs hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
-              >
-                <span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span>
-                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Copy JSON</span>
-              </button>
-            </div>
-            <pre class="p-xl overflow-x-auto font-mono text-mono-md text-on-surface leading-relaxed"><code id="manifest-code">{
-  "schema_version": "0.2",
-  "name": "SuperHyperStore",
-  "package_id": "app.superhyperstore.android",
-  "version": "1.9.4-shs.1",
-  "type": "developer-tool",
-  "runtime_track": "native-android",
-  "artifact_type": ".apk",
-  "release_tag": "v1.9.4-shs.1",
-  "download_url": "https://github.com/superhypersource/superhyperstore/releases/download/v1.9.4-shs.1/superhyperstore-android-preview.apk",
-  "sha256": "f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31",
-  "developer": { "github": "superhypersource" }
-}</code></pre>
           </div>
         </div>
       </section>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-outline-variant bg-surface">
+    <footer class="border-t border-outline-variant bg-surface-container-low">
       <div class="max-w-[1200px] mx-auto px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
         <div class="flex items-center gap-md">
-          <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">SuperHyperStore</span>
-          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">superhypersource · Apache-2.0</span>
+          <span class="font-headline text-label-lg text-on-surface">SuperHyperStore</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant">superhypersource · Apache-2.0 · github.io</span>
         </div>
         <div class="flex flex-wrap items-center gap-xl">
-          <a href="./apps.json" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="mono-sm">apps.json</a>
-          <a href="./sponsors.json" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="mono-sm">sponsors.json</a>
-          <a href="./demo/mobile.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="mono-sm">mobile demo</a>
-          <a href="https://github.com/superhypersource/superhyperstore/releases" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="mono-sm">releases</a>
-          <a href="https://github.com/superhypersource/superhyperstore-starter" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="mono-sm">starter</a>
+          <a href="./recreate.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">recreate</a>
+          <a href="./converter.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">converter</a>
+          <a href="./demo/mobile.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">mobile store</a>
+          <a href="./sitemap.xml" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">sitemap.xml</a>
+          <a href="./llms.txt" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">llms.txt</a>
+          <a href="https://github.com/1nsharma-labs/stitchos-pocket" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">stitchos-pocket</a>
         </div>
       </div>
     </footer>
   </div>
 
+  <script src="./js/store-data.js"></script>
   <script>
     (function () {
-      var presets = {
-        "native-android": {
-          schema_version: "0.2",
-          name: "SuperHyperStore",
-          package_id: "app.superhyperstore.android",
-          version: "1.9.4-shs.1",
-          type: "developer-tool",
-          runtime_track: "native-android",
-          artifact_type: ".apk",
-          release_tag: "v1.9.4-shs.1",
-          download_url: "https://github.com/superhypersource/superhyperstore/releases/download/v1.9.4-shs.1/superhyperstore-android-preview.apk",
-          sha256: "f8e74d0ebd6b335cb895622a641c7024eedacc6031283451030468edd8c71e31",
-          developer: { github: "superhypersource" }
-        },
-        "webview-only": {
-          schema_version: "0.2",
-          name: "Gemini Canvas Pad",
-          package_id: "dev.aistudio.canvaspad",
-          version: "0.9.1",
-          type: "ai-tool",
-          runtime_track: "webview-only",
-          artifact_type: ".apk",
-          min_ram_mb: 256,
-          max_apk_mb: 15,
-          developer: { github: "superhypersource", upi_id: "canvaspad@upi" }
-        },
-        "local-slm": {
-          schema_version: "0.2",
-          name: "PocketLlama 3.2",
-          package_id: "org.superhypersource.llama",
-          version: "2.1.0",
-          type: "local-slm",
-          runtime_track: "local-slm",
-          artifact_type: ".gguf",
-          min_ram_mb: 2400,
-          developer: { github: "superhypersource", upi_id: "pocketllama@upi" }
-        }
-      };
+      var esc = window.SuperHyperStoreData.escapeHtml;
+      var seedRepos = [];
 
-      var codeEl = document.getElementById("manifest-code");
-      var tabs = document.querySelectorAll(".manifest-tab");
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          var key = tab.getAttribute("data-preset");
-          if (!presets[key]) return;
-          codeEl.textContent = JSON.stringify(presets[key], null, 2);
-
-          tabs.forEach(function (t) {
-            var active = t === tab;
-            t.setAttribute("aria-selected", active ? "true" : "false");
-            t.className = active
-              ? "manifest-tab bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm font-mono text-mono-md transition-colors duration-fast ease-fast cursor-pointer"
-              : "manifest-tab bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer";
-          });
+      function renderCatalog() {
+        var grid = document.getElementById("verified-catalog-grid");
+        var q = (document.getElementById("catalog-filter-input").value || "").toLowerCase().trim();
+        var filtered = seedRepos.filter(function (item) {
+          if (!q) return true;
+          return (item.repo + " " + item.role + " " + item.license + " " + (item.stack || "")).toLowerCase().indexOf(q) !== -1;
         });
-      });
 
-      var copyManifestBtn = document.getElementById("copy-manifest-btn");
-      if (copyManifestBtn) {
-        copyManifestBtn.addEventListener("click", function () {
-          if (navigator.clipboard && codeEl) {
-            navigator.clipboard.writeText(codeEl.textContent).catch(function () {});
-          }
-          var label = copyManifestBtn.querySelector("span:last-child");
-          if (label) {
-            label.textContent = "Copied";
-            setTimeout(function () { label.textContent = "Copy JSON"; }, 1400);
-          }
-        });
+        grid.innerHTML = filtered.slice(0, 12).map(function (item) {
+          return [
+            '<article class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-md">',
+            '  <div class="flex flex-col gap-xs">',
+            '    <div class="flex items-center justify-between gap-sm">',
+            '      <span class="font-mono text-mono-sm text-on-emerald-tint bg-emerald-tint border border-primary/30 px-sm py-xs rounded-sm">' + esc(item.license) + '</span>',
+            '      <span class="font-mono text-mono-sm text-on-surface-variant">' + esc(item.stack || "OSS") + (item.stars ? " · " + item.stars.toLocaleString() + "★" : "") + '</span>',
+            '    </div>',
+            '    <h3 class="font-mono text-mono-md text-on-surface truncate pt-xs">' + esc(item.repo) + '</h3>',
+            '    <p class="font-body text-body-sm text-on-surface-variant">' + esc(item.role || "") + '</p>',
+            '  </div>',
+            '  <div class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">',
+            '    <a href="https://github.com/' + esc(item.repo) + '" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">GitHub ↗</a>',
+            '    <a href="./recreate.html?repo=' + encodeURIComponent(item.repo) + '" class="font-label text-label-md text-primary hover:underline">Remix into APK →</a>',
+            '  </div>',
+            '</article>'
+          ].join("\n");
+        }).join("\n");
       }
+
+      async function loadSeed() {
+        try {
+          var res = await fetch("./catalog-seed.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var seed = await res.json();
+          seedRepos = (seed.verified_permissive || []).concat(seed.owned_reusable_modules || []);
+        } catch (_err) {
+          seedRepos = [
+            { repo: "1nsharma-labs/repostitch", license: "MIT", stack: "JS", role: "Manifest-driven multi-repo composition & UI stitching" },
+            { repo: "wangzan101/Mika", license: "Apache-2.0", stack: "Kotlin", stars: 11905, role: "On-device Android AI agent operating apps & web natively" },
+            { repo: "AlexsJones/llmfit", license: "MIT", stack: "Rust", stars: 41759, role: "Hardware profiler matching RAM & CPU to runnable SLM" }
+          ];
+        }
+        renderCatalog();
+      }
+
+      document.getElementById("catalog-filter-input").addEventListener("input", renderCatalog);
 
       document.querySelectorAll(".copy-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var val = btn.getAttribute("data-copy");
-          if (navigator.clipboard && val) {
-            navigator.clipboard.writeText(val).catch(function () {});
-          }
+          if (navigator.clipboard && val) navigator.clipboard.writeText(val).catch(function () {});
           var icon = btn.querySelector(".material-symbols-outlined");
           if (icon) {
             icon.textContent = "check";
@@ -534,6 +477,8 @@
           }
         });
       });
+
+      loadSeed();
     })();
   </script>
 </body>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#09090B"/>
+  <rect x="40" y="40" width="1120" height="550" rx="24" fill="#0F0F12" stroke="#27272A" stroke-width="2"/>
+  <rect x="96" y="108" width="76" height="76" rx="16" fill="#18181B" stroke="#10B981" stroke-width="2"/>
+  <path d="M134 124 L154 135 L154 157 L134 168 L114 157 L114 135 Z" fill="none" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M114 135 L134 146 L154 135 M134 146 L134 168" fill="none" stroke="#10B981" stroke-width="3" stroke-linejoin="round"/>
+  <text x="196" y="142" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">SuperHyperStore</text>
+  <text x="196" y="174" fill="#10B981" font-family="monospace" font-size="18" font-weight="600">superhypersource.github.io · Apache-2.0</text>
+
+  <text x="96" y="286" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="700">Open-Source Android APK</text>
+  <text x="96" y="356" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="700">&amp; AI App Store + Remaker</text>
+
+  <text x="96" y="422" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="25">Download verified APKs directly from GitHub. Recreate your own app from</text>
+  <text x="96" y="458" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="25">any MIT / Apache-2.0 open-source repo with StitchOS Pocket.</text>
+
+  <rect x="96" y="502" width="230" height="44" rx="10" fill="#0D2920" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="211" y="530" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="16" font-weight="600">0% COMMISSION UPI</text>
+
+  <rect x="346" y="502" width="248" height="44" rx="10" fill="#192F34" stroke="#22D3EE" stroke-opacity="0.4"/>
+  <text x="470" y="530" text-anchor="middle" fill="#CFFAFE" font-family="monospace" font-size="16" font-weight="600">ZERO TRACKING CDN</text>
+
+  <rect x="614" y="502" width="262" height="44" rx="10" fill="#211B36" stroke="#8B5CF6" stroke-opacity="0.4"/>
+  <text x="745" y="530" text-anchor="middle" fill="#DDD6FE" font-family="monospace" font-size="16" font-weight="600">19 VERIFIED 2026 REPOS</text>
+</svg>

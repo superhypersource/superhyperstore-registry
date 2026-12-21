@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://superhypersource.github.io/superhyperstore-registry/schema/superhyper.schema.json",
-  "title": "SuperHyperStore App Manifest v0.2",
+  "title": "SuperHyperStore App Manifest (v0.2 / v1.0)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,7 +17,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "0.2"
+      "enum": ["0.2", "1.0"]
     },
     "name": {
       "type": "string",
@@ -27,6 +27,14 @@
     "summary": {
       "type": "string",
       "maxLength": 160
+    },
+    "tagline": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
     },
     "package_id": {
       "type": "string",
@@ -55,8 +63,14 @@
         "webview-only",
         "proot-linux",
         "local-slm",
-        "wine-box64"
+        "wine-box64",
+        "darling-arm64",
+        "touchhle-compat"
       ]
+    },
+    "source_platform": {
+      "type": "string",
+      "enum": ["android", "windows", "macos", "ios", "linux", "web"]
     },
     "source_builder": {
       "type": "string",
@@ -70,7 +84,31 @@
     },
     "artifact_type": {
       "type": "string",
-      "enum": [".apk", ".html", ".zip", ".wasm", ".py", ".gguf", ".onnx", ".AppImage", ".exe"]
+      "enum": [
+        ".apk",
+        ".html",
+        ".zip",
+        ".wasm",
+        ".py",
+        ".gguf",
+        ".onnx",
+        ".AppImage",
+        ".exe",
+        ".msi",
+        ".dmg",
+        ".app",
+        ".ipa",
+        ".shscloud"
+      ]
+    },
+    "forge": {
+      "type": "string",
+      "enum": ["github", "codeberg", "forgejo", "gitea"]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
     },
     "repo_url": {
       "type": "string",
@@ -90,7 +128,7 @@
     },
     "min_ram_mb": {
       "type": "integer",
-      "minimum": 256,
+      "minimum": 128,
       "maximum": 32768
     },
     "max_apk_mb": {
@@ -98,12 +136,40 @@
       "minimum": 1,
       "maximum": 500
     },
+    "ram_tier": {
+      "type": "string",
+      "enum": ["ultra-lite", "lite", "standard", "high-ram"]
+    },
     "token_mode": {
       "type": "string",
       "enum": ["offline-logic", "local-slm", "byok", "hybrid"]
     },
+    "token_badge": {
+      "type": "string",
+      "enum": ["Zero-Token", "Local-SLM", "BYOK", "Hybrid"]
+    },
+    "quality_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "google_verified": {
+      "type": "boolean"
+    },
     "ai_runtime_required": {
       "type": ["string", "null"]
+    },
+    "hyper_keywords": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "minLength": 1, "maxLength": 48 }
+    },
+    "abis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["arm64-v8a", "armeabi-v7a", "x86_64", "universal"]
+      }
     },
     "permissions_reason": {
       "type": "object",

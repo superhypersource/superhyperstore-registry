@@ -1,0 +1,51 @@
+{
+  "searchableAttributes": [
+    "name",
+    "tagline",
+    "summary",
+    "hyper_keywords",
+    "connectors.accepts_input",
+    "connectors.outputs",
+    "type",
+    "runtime_track",
+    "description",
+    "developer.github"
+  ],
+  "filterableAttributes": [
+    "type",
+    "runtime_track",
+    "source_platform",
+    "token_mode",
+    "min_ram_mb",
+    "max_apk_mb",
+    "abis",
+    "quality_score",
+    "google_verified",
+    "connectors.accepts_input",
+    "connectors.outputs",
+    "ai_runtime_required",
+    "forge"
+  ],
+  "sortableAttributes": [
+    "quality_score",
+    "release_date_ts",
+    "max_apk_mb",
+    "stars",
+    "download_count"
+  ],
+  "synonyms": {
+    "bina watermark": ["no watermark", "clean"],
+    "offline pdf": ["pdf merge", "pdf reader", "utility-module"],
+    "awaz": ["speech to text", "whisper", "transcribe", "audio"],
+    "chhota": ["lite", "low ram", "lightweight"],
+    "slm": ["local-slm", "gguf", "litert", "onnx"]
+  },
+  "rankingRules": [
+    "words",
+    "typo",
+    "proximity",
+    "attribute",
+    "sort",
+    "exactness"
+  ]
+}

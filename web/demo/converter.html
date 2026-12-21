@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShS Store — Universal Auto-Converter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col bg-surface border-x border-outline-variant">
+
+    <!-- Contextual Converter Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="./mobile.html" aria-label="Back to Store" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-on-surface border border-outline-variant rounded-md hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-md text-on-surface truncate">Universal Converter</h1>
+          <span class="font-mono text-mono-sm text-on-surface-variant truncate">Any OS → Android APK</span>
+        </div>
+      </div>
+
+      <span role="status" class="inline-flex items-center bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-sm px-sm py-xs shrink-0">
+        <span class="font-mono text-mono-sm uppercase">PUBLIC</span>
+      </span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-5xl">
+      <!-- Source Platform Selector -->
+      <section class="flex flex-col gap-sm">
+        <span class="font-mono text-mono-sm uppercase text-on-surface-variant">1. SELECT SOURCE SOFTWARE</span>
+        <div class="grid grid-cols-2 gap-sm" role="radiogroup" aria-label="Source software platform">
+          <button type="button" data-platform="windows" aria-checked="true" class="plat-btn bg-surface-container-high text-on-surface border border-border-strong rounded-lg p-md flex flex-col items-start gap-xs cursor-pointer">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">window</span>
+              <span class="font-headline text-label-lg">Windows</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">.exe / .msi → Wine</span>
+          </button>
+
+          <button type="button" data-platform="macos" aria-checked="false" class="plat-btn bg-surface-container text-on-surface-variant border border-outline-variant rounded-lg p-md flex flex-col items-start gap-xs hover:border-border-strong cursor-pointer">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">laptop_mac</span>
+              <span class="font-headline text-label-lg text-on-surface">macOS</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">.dmg / .app → Bridge</span>
+          </button>
+
+          <button type="button" data-platform="ios" aria-checked="false" class="plat-btn bg-surface-container text-on-surface-variant border border-outline-variant rounded-lg p-md flex flex-col items-start gap-xs hover:border-border-strong cursor-pointer">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md text-tertiary" aria-hidden="true">phone_iphone</span>
+              <span class="font-headline text-label-lg text-on-surface">iOS</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">.ipa → touchHLE</span>
+          </button>
+
+          <button type="button" data-platform="web" aria-checked="false" class="plat-btn bg-surface-container text-on-surface-variant border border-outline-variant rounded-lg p-md flex flex-col items-start gap-xs hover:border-border-strong cursor-pointer">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span>
+              <span class="font-headline text-label-lg text-on-surface">Web / AI</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">HTML / AI Studio</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Auto-Detected Package Dropzone -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-mono text-mono-sm uppercase text-on-surface-variant">2. BINARY &amp; RUNTIME MAP</span>
+          <span id="detected-runtime-pill" class="font-mono text-mono-sm bg-cyan-tint text-on-cyan-tint border border-secondary/25 px-sm py-xs rounded-sm">wine-box64</span>
+        </div>
+
+        <label for="mobile-file-input" class="bg-surface-container-low border border-dashed border-border-strong rounded-md p-md flex items-center justify-between gap-md cursor-pointer hover:border-primary">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">upload_file</span>
+            <div class="flex flex-col min-w-0">
+              <span id="sample-file-name" class="font-mono text-mono-md text-on-surface truncate">paint-studio-win64.exe</span>
+              <span id="sample-file-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">x86_64 · 28.4 MB → APK 41.2 MB</span>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-primary shrink-0">Pick</span>
+          <input id="mobile-file-input" type="file" accept=".exe,.msi,.dmg,.app,.ipa,.zip,.html,.AppImage,.apk" class="sr-only">
+        </label>
+      </section>
+
+      <!-- Public Registry & Metadata -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <span class="font-mono text-mono-sm uppercase text-on-surface-variant">3. PUBLIC APP METADATA</span>
+
+        <div class="flex flex-col gap-sm">
+          <label for="mobile-app-name" class="font-label text-label-md text-on-surface-variant">App Name</label>
+          <input id="mobile-app-name" type="text" value="Paint Studio Portable" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <label for="mobile-pkg-id" class="font-label text-label-md text-on-surface-variant">Package ID</label>
+          <input id="mobile-pkg-id" type="text" value="org.superhypersource.paintstudio" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <label for="mobile-upi-handle" class="font-label text-label-md text-on-surface-variant">0% UPI Tip Handle (Optional)</label>
+          <input id="mobile-upi-handle" type="text" value="creator@upi" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        </div>
+
+        <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface">Publish to Public apps.json</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">gitStream auto-merge PR</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-emerald-tint bg-emerald-tint px-sm py-xs rounded-sm">ENABLED</span>
+        </div>
+      </section>
+
+      <!-- Convert & Publish Action -->
+      <button id="mobile-convert-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-xl py-md hover:opacity-90 transition-opacity duration-fast ease-fast cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        <span class="font-label text-label-lg">Download Manifest &amp; Build APK</span>
+      </button>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="sticky bottom-0 z-20 bg-surface-container-low border-t border-outline-variant px-lg py-sm grid grid-cols-4 gap-xs" aria-label="Store navigation">
+      <a href="./mobile.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-md">Store</span>
+      </a>
+      <a href="./runtimes.html" class="flex flex-col items-center gap-xs py-xs text-primary cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">layers</span>
+        <span class="font-label text-label-md">Runtimes</span>
+      </a>
+      <a href="./updates.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">system_update</span>
+        <span class="font-label text-label-md">Updates</span>
+      </a>
+      <a href="./tipping.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
+        <span class="font-label text-label-md">Tipping</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="../js/store-data.js"></script>
+  <script>
+    (function () {
+      var dataApi = window.SuperHyperStoreData;
+      var map = {
+        windows: { runtime: "wine-box64", artifact: ".exe", type: "productivity", file: "paint-studio-win64.exe", meta: "x86_64 · 28.4 MB → APK 41.2 MB", name: "Paint Studio Portable", pkg: "org.superhypersource.paintstudio", ram: 1536, size: 42 },
+        macos: { runtime: "darling-arm64", artifact: ".dmg", type: "developer-tool", file: "sketch-cli-universal.dmg", meta: "arm64 · 19.0 MB → APK 32.6 MB", name: "Sketch CLI", pkg: "org.superhypersource.sketchcli", ram: 1024, size: 33 },
+        ios: { runtime: "touchhle-compat", artifact: ".ipa", type: "media-tool", file: "synth-pocket-v2.ipa", meta: "arm64 · 14.2 MB → APK 22.8 MB", name: "Synth Pocket", pkg: "org.superhypersource.synthpocket", ram: 768, size: 23 },
+        web: { runtime: "webview-only", artifact: ".zip", type: "ai-tool", file: "aistudio-export.zip", meta: "HTML5 · 1.8 MB → APK 3.4 MB", name: "Gemini Canvas Pad", pkg: "dev.aistudio.canvaspad", ram: 256, size: 4 }
+      };
+
+      var currentPlat = "windows";
+      var btns = document.querySelectorAll(".plat-btn");
+      var pill = document.getElementById("detected-runtime-pill");
+      var fileEl = document.getElementById("sample-file-name");
+      var metaEl = document.getElementById("sample-file-meta");
+      var nameInput = document.getElementById("mobile-app-name");
+      var pkgInput = document.getElementById("mobile-pkg-id");
+      var upiInput = document.getElementById("mobile-upi-handle");
+      var fileInput = document.getElementById("mobile-file-input");
+
+      function selectPlatform(key) {
+        var info = map[key];
+        if (!info) return;
+        currentPlat = key;
+
+        btns.forEach(function (b) {
+          var active = b.getAttribute("data-platform") === key;
+          b.setAttribute("aria-checked", active ? "true" : "false");
+          b.className = active
+            ? "plat-btn bg-surface-container-high text-on-surface border border-border-strong rounded-lg p-md flex flex-col items-start gap-xs cursor-pointer"
+            : "plat-btn bg-surface-container text-on-surface-variant border border-outline-variant rounded-lg p-md flex flex-col items-start gap-xs hover:border-border-strong cursor-pointer";
+        });
+
+        pill.textContent = info.runtime;
+        fileEl.textContent = info.file;
+        metaEl.textContent = info.meta;
+        nameInput.value = info.name;
+        pkgInput.value = info.pkg;
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectPlatform(btn.getAttribute("data-platform"));
+        });
+      });
+
+      if (fileInput) {
+        fileInput.addEventListener("change", function () {
+          var f = fileInput.files && fileInput.files[0];
+          if (!f) return;
+          var ext = (f.name.split(".").pop() || "").toLowerCase();
+          var detected = currentPlat;
+          if (ext === "exe" || ext === "msi") detected = "windows";
+          else if (ext === "dmg" || ext === "app") detected = "macos";
+          else if (ext === "ipa") detected = "ios";
+          else if (ext === "zip" || ext === "html") detected = "web";
+          selectPlatform(detected);
+          fileEl.textContent = f.name;
+          metaEl.textContent = "Detected ." + ext + " · " + Math.max(1, (f.size / (1024 * 1024))).toFixed(1) + " MB → " + map[detected].runtime;
+        });
+      }
+
+      var convBtn = document.getElementById("mobile-convert-btn");
+      if (convBtn) {
+        convBtn.addEventListener("click", function () {
+          var info = map[currentPlat];
+          var manifest = dataApi.buildManifest({
+            schemaVersion: "0.2",
+            name: nameInput.value,
+            packageId: pkgInput.value,
+            version: "1.0.0",
+            type: info.type,
+            runtimeTrack: info.runtime,
+            sourcePlatform: currentPlat,
+            artifactType: info.artifact,
+            minRamMb: info.ram,
+            maxApkMb: info.size,
+            upiId: upiInput.value
+          });
+          dataApi.downloadJson(manifest.package_id + ".json", manifest);
+          var label = convBtn.querySelector("span:last-child");
+          if (label) {
+            label.textContent = "Manifest Downloaded (Score " + manifest.quality_score + ")";
+            setTimeout(function () { label.textContent = "Download Manifest & Build APK"; }, 1800);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
