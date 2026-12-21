@@ -1,9 +1,10 @@
-import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
 const APPS_DIR = path.join(ROOT, "apps");
 const SPONSORS_PATH = path.join(ROOT, "sponsors.json");
+const WEB_DIR = path.join(ROOT, "web");
 const DIST_DIR = path.join(ROOT, "dist");
 const CHECK_ONLY = process.argv.includes("--check");
 
@@ -92,12 +93,22 @@ async function main() {
     return Date.parse(slot.expires_at) > Date.now();
   });
 
+  const webAssets = [
+    { src: path.join(WEB_DIR, "index.html"), dest: path.join(DIST_DIR, "index.html") },
+    { src: path.join(WEB_DIR, "demo", "mobile.html"), dest: path.join(DIST_DIR, "demo", "mobile.html") },
+    { src: path.join(WEB_DIR, "tailwind.config.js"), dest: path.join(DIST_DIR, "tailwind.config.js") },
+  ];
+
+  for (const asset of webAssets) {
+    await access(asset.src);
+  }
+
   if (CHECK_ONLY) {
-    console.log(`Validated ${apps.length} app manifest(s) and ${activeSlots.length} active sponsor slot(s).`);
+    console.log(`Validated ${apps.length} app manifest(s), ${activeSlots.length} active sponsor slot(s), and ${webAssets.length} web asset(s).`);
     return;
   }
 
-  await mkdir(DIST_DIR, { recursive: true });
+  await mkdir(path.join(DIST_DIR, "demo"), { recursive: true });
   const generatedAt = new Date().toISOString();
 
   await writeFile(
@@ -118,7 +129,11 @@ async function main() {
     "utf8"
   );
 
-  console.log(`Built dist/apps.json (${apps.length} apps) and dist/sponsors.json (${activeSlots.length} active sponsors).`);
+  for (const asset of webAssets) {
+    await copyFile(asset.src, asset.dest);
+  }
+
+  console.log(`Built dist/apps.json (${apps.length} apps), dist/sponsors.json (${activeSlots.length} active sponsors), dist/index.html, and dist/demo/mobile.html.`);
 }
 
 main().catch((err) => {

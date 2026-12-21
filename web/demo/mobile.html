@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperHyperStore — Android Store Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col bg-surface border-x border-outline-variant">
+
+    <!-- SuperHyperStore Mobile Masthead -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <a href="../index.html" class="flex items-center gap-sm min-w-0 hover:opacity-90 transition-opacity duration-fast ease-fast">
+        <div class="w-3xl h-3xl rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">SuperHyperStore</h1>
+          <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">komi-store · v1.9.4-shs.1</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-sm shrink-0">
+        <a
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          href="../sponsors.json"
+          aria-label="View sponsors.json feed"
+          class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+        </a>
+        <a
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          href="../apps.json"
+          aria-label="View apps.json registry feed"
+          class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-primary border border-outline-variant rounded-md hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-5xl">
+      <!-- Filter Chips Row -->
+      <section aria-label="Store category filters">
+        <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Filter apps">
+          <!-- COMPONENT: chip-filter-selected -->
+          <button
+            data-component-id="chip-filter-selected"
+            data-component-type="chip"
+            data-component-variant="filter"
+            type="button"
+            aria-pressed="true"
+            data-filter="all"
+            class="filter-chip inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm transition-colors duration-fast ease-fast cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">Trending</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button
+            data-component-id="chip-action"
+            data-component-type="chip"
+            data-component-variant="filter"
+            type="button"
+            aria-pressed="false"
+            data-filter="releases"
+            class="filter-chip inline-flex items-center justify-center bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">Releases</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button
+            data-component-id="chip-action"
+            data-component-type="chip"
+            data-component-variant="filter"
+            type="button"
+            aria-pressed="false"
+            data-filter="popular"
+            class="filter-chip inline-flex items-center justify-center bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">Popular</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            type="button"
+            aria-pressed="false"
+            data-filter="local-slm"
+            class="filter-chip inline-flex items-center justify-center gap-xs bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">memory</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Local SLM</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Full-Width SponsorBannerCard -->
+      <section aria-label="Featured open-source sponsor">
+        <!-- COMPONENT: card-action -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md"
+        >
+          <header class="flex items-center justify-between gap-sm">
+            <span
+              data-component-id="badge-success"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-sm px-sm py-xs"
+            >
+              <span class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">OPEN SOURCE</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">0% TRACKING</span>
+          </header>
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Ship AI Studio Apps to APK in 2 Minutes</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Zero-config GitHub Actions pipeline from Google AI Studio export to signed Android release.
+            </p>
+          </div>
+          <footer class="flex items-center justify-end">
+            <a
+              data-component-id="button-tonal"
+              data-component-type="button"
+              data-component-variant="tertiary"
+              href="https://github.com/superhypersource/superhyperstore-starter"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-sm bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-md px-lg py-sm hover:bg-primary hover:text-on-primary transition-colors duration-fast ease-fast cursor-pointer"
+            >
+              <span class="font-label text-label-md" data-design-text-token="label-md">Use Starter Template</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- App Cards Feed -->
+      <section aria-label="Featured apps" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Registry Feed</h2>
+          <span id="app-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 APPS</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-md" id="app-feed">
+          <!-- App 1: native-android (SuperHyperStore live release) -->
+          <a
+            href="https://github.com/superhypersource/superhyperstore/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-runtime="native-android"
+            data-category="all releases popular"
+            class="app-card bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md hover:bg-surface-container-high hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
+          >
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-4xl h-4xl rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">SuperHyperStore</h3>
+                  <p class="font-mono text-mono-md text-on-surface-variant truncate" data-design-text-token="mono-md">app.superhyperstore.android</p>
+                </div>
+              </div>
+              <span
+                data-component-id="badge-runtime"
+                data-component-type="badge"
+                data-component-variant="status"
+                role="status"
+                class="inline-flex items-center bg-cyan-tint text-on-cyan-tint border border-secondary/25 rounded-sm px-sm py-xs shrink-0"
+              >
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">native-android</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Open-source app and AI module store built on Komi Store with pluggable runtimes and CDN registry.
+            </p>
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">
+              <div class="flex items-center gap-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">RAM 1 GB</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">APK 69.6 MB</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Install</span>
+            </footer>
+          </a>
+
+          <!-- App 2: local-slm -->
+          <a
+            href="https://github.com/superhypersource/superhyperstore/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-runtime="local-slm"
+            data-category="all local-slm popular"
+            class="app-card bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md hover:bg-surface-container-high hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
+          >
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-4xl h-4xl rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-warning shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">memory</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">PocketLlama 3.2</h3>
+                  <p class="font-mono text-mono-md text-on-surface-variant truncate" data-design-text-token="mono-md">org.superhypersource.llama</p>
+                </div>
+              </div>
+              <span
+                data-component-id="badge-warning"
+                data-component-type="badge"
+                data-component-variant="warning"
+                role="status"
+                class="inline-flex items-center bg-warning-tint text-on-warning-tint border border-warning/30 rounded-sm px-sm py-xs shrink-0"
+              >
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">local-slm</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Offline quantized 3B model runner with PRoot isolation and Vulkan GPU acceleration.
+            </p>
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">
+              <div class="flex items-center gap-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">RAM 2.4 GB</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">APK 18.4 MB</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Install</span>
+            </footer>
+          </a>
+
+          <!-- App 3: webview-only -->
+          <a
+            href="https://github.com/superhypersource/superhyperstore-starter"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-runtime="webview-only"
+            data-category="all releases"
+            class="app-card bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md hover:bg-surface-container-high hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
+          >
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-4xl h-4xl rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-tertiary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Starter Sample</h3>
+                  <p class="font-mono text-mono-md text-on-surface-variant truncate" data-design-text-token="mono-md">app.superhyperstore.starter</p>
+                </div>
+              </div>
+              <span
+                data-component-id="badge-runtime"
+                data-component-type="badge"
+                data-component-variant="status"
+                role="status"
+                class="inline-flex items-center bg-cyan-tint text-on-cyan-tint border border-secondary/25 rounded-sm px-sm py-xs shrink-0"
+              >
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">native-android</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Reference offline-first native Android module shipped from the superhyperstore-starter pipeline.
+            </p>
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">
+              <div class="flex items-center gap-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">RAM 1 GB</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">APK 15 MB</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Build</span>
+            </footer>
+          </a>
+
+          <!-- App 4: local-slm -->
+          <a
+            href="https://github.com/superhypersource/superhyperstore/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-runtime="local-slm"
+            data-category="all local-slm releases"
+            class="app-card bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md hover:bg-surface-container-high hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer"
+          >
+            <header class="flex items-start justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-4xl h-4xl rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+                </div>
+                <div class="flex flex-col gap-xs min-w-0">
+                  <h3 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Termux SLM Bridge</h3>
+                  <p class="font-mono text-mono-md text-on-surface-variant truncate" data-design-text-token="mono-md">org.superhypersource.slmbridge</p>
+                </div>
+              </div>
+              <span
+                data-component-id="badge-warning"
+                data-component-type="badge"
+                data-component-variant="warning"
+                role="status"
+                class="inline-flex items-center bg-warning-tint text-on-warning-tint border border-warning/30 rounded-sm px-sm py-xs shrink-0"
+              >
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">local-slm</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Local OpenAI-compatible HTTP daemon inside PRoot for Android developer tools.
+            </p>
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">
+              <div class="flex items-center gap-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">RAM 1.8 GB</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high px-sm py-xs rounded-sm tabular-nums" data-design-text-token="mono-sm">APK 14.9 MB</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Install</span>
+            </footer>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="sticky bottom-0 z-20 bg-surface-container-low border-t border-outline-variant px-lg py-sm grid grid-cols-4 gap-xs" aria-label="Store navigation">
+      <a href="../index.html" class="flex flex-col items-center gap-xs py-xs text-primary cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Store</span>
+      </a>
+      <a href="../apps.json" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">apps.json</span>
+      </a>
+      <a href="https://github.com/superhypersource/superhyperstore/releases" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">system_update</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Releases</span>
+      </a>
+      <a href="../sponsors.json" class="flex flex-col items-center gap-xs py-xs text-on-surface-variant hover:text-on-surface cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Sponsors</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll(".filter-chip");
+      var cards = document.querySelectorAll(".app-card");
+      var countLabel = document.getElementById("app-count-label");
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var filter = chip.getAttribute("data-filter");
+          var visibleCount = 0;
+
+          chips.forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute("aria-pressed", active ? "true" : "false");
+            var hasIcon = c.querySelector(".material-symbols-outlined") !== null;
+            c.className = active
+              ? "filter-chip inline-flex items-center justify-center " + (hasIcon ? "gap-xs " : "") + "bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm transition-colors duration-fast ease-fast cursor-pointer whitespace-nowrap shrink-0"
+              : "filter-chip inline-flex items-center justify-center " + (hasIcon ? "gap-xs " : "") + "bg-surface-container text-on-surface-variant border border-outline-variant rounded-md px-md py-sm hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer whitespace-nowrap shrink-0";
+          });
+
+          cards.forEach(function (card) {
+            var cats = (card.getAttribute("data-category") || "").split(" ");
+            var match = filter === "all" || cats.indexOf(filter) !== -1;
+            card.hidden = !match;
+            if (match) visibleCount++;
+          });
+
+          if (countLabel) {
+            countLabel.textContent = visibleCount + (visibleCount === 1 ? " APP" : " APPS");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
