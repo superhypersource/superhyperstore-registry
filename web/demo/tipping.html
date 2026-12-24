@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShS Store — 0% UPI Tipping &amp; AI-to-APK</title>
+  <title>SuperHyperStore — 0% Commission UPI Tipping (Powered by UPI-PG)</title>
+  <meta name="description" content="Support open-source creators with 0% commission direct NPCI UPI tipping, live QR codes, and shareable payment links powered by 1nsharma-labs/upi-pg.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://superhypersource.github.io/superhyperstore-registry/demo/tipping.html">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -25,7 +29,7 @@
   </style>
 </head>
 <body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
-  <div class="min-h-screen w-full max-w-[390px] mx-auto flex flex-col bg-surface border-x border-outline-variant">
+  <div class="min-h-screen w-full max-w-[420px] mx-auto flex flex-col bg-surface border-x border-outline-variant">
 
     <!-- SuperHyperStore Mobile Masthead -->
     <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md">
@@ -34,81 +38,123 @@
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
         </div>
         <div class="flex flex-col min-w-0">
-          <h1 class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">SuperHyperStore</h1>
-          <span class="font-mono text-mono-sm text-on-surface-variant truncate" data-design-text-token="mono-sm">superhypersource · v1.9.4-shs.4</span>
+          <h1 class="font-headline text-title-md text-on-surface truncate">SuperHyperStore</h1>
+          <span class="font-mono text-mono-sm text-on-surface-variant truncate">UPI-PG · 0% Commission</span>
         </div>
       </a>
 
       <div class="flex items-center gap-sm shrink-0">
-        <a href="./search.html" aria-label="Search apps" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer">
+        <a href="./search.html" aria-label="Search apps" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-on-surface-variant border border-outline-variant rounded-md hover:text-on-surface hover:border-border-strong cursor-pointer">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
         </a>
-        <a href="./converter.html" aria-label="Universal Auto-Converter" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-primary border border-outline-variant rounded-md hover:border-border-strong transition-colors duration-fast ease-fast cursor-pointer">
+        <a href="./converter.html" aria-label="Universal Auto-Converter" class="inline-flex items-center justify-center w-3xl h-3xl bg-surface-container text-primary border border-outline-variant rounded-md hover:border-border-strong cursor-pointer">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
         </a>
       </div>
     </header>
 
     <main class="flex-1 flex flex-col gap-lg px-lg py-lg pb-5xl">
-      <!-- 0% UPI Tipping Hero Card -->
+      <!-- UPI-PG Powered 0% Tipping Card -->
       <section class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
-        <div class="flex items-center justify-between gap-sm">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
           <span role="status" class="inline-flex items-center bg-emerald-tint text-on-emerald-tint border border-primary/30 rounded-sm px-sm py-xs">
             <span class="font-mono text-mono-sm uppercase">0% COMMISSION</span>
           </span>
-          <span class="font-mono text-mono-sm text-on-surface-variant">DIRECT UPI INTENT</span>
+          <a href="https://github.com/1nsharma-labs/upi-pg" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-secondary hover:underline">
+            powered by upi-pg ↗
+          </a>
         </div>
 
         <div class="flex flex-col gap-xs">
-          <h2 class="font-headline text-title-lg text-on-surface">Support Open-Source Creators</h2>
+          <h2 class="font-headline text-title-lg text-on-surface">Direct NPCI UPI Tipping &amp; QR</h2>
           <p class="font-body text-body-sm text-on-surface-variant text-pretty">
-            100% of every tip goes straight to the developer's UPI handle. No store cut, no middleman ledger.
+            100% of every tip settles directly in the creator's bank via UPI. No store cut, no middleman ledger, zero tracking.
           </p>
         </div>
 
+        <!-- Creator Preset -->
         <div class="flex flex-col gap-xs">
-          <label for="creator-select" class="font-mono text-mono-sm text-on-surface-variant">CREATOR UPI HANDLE</label>
+          <label for="creator-select" class="font-mono text-mono-sm text-on-surface-variant">SELECT CREATOR OR ENTER CUSTOM</label>
           <select id="creator-select" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="superhypersource@upi|SuperHyperStore">SuperHyperStore (superhypersource@upi)</option>
             <option value="pocketllama@upi|PocketLlama 3.2">PocketLlama 3.2 (pocketllama@upi)</option>
             <option value="komireader@upi|Komi Reader">Komi Reader (komireader@upi)</option>
             <option value="canvaspad@upi|Gemini Canvas Pad">Gemini Canvas Pad (canvaspad@upi)</option>
-            <option value="slmbridge@upi|Termux SLM Bridge">Termux SLM Bridge (slmbridge@upi)</option>
+            <option value="custom|Custom Creator">Custom UPI ID...</option>
           </select>
         </div>
 
-        <div class="grid grid-cols-3 gap-sm">
+        <!-- Editable UPI Fields -->
+        <div class="grid grid-cols-1 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="upi-pa" class="font-mono text-mono-sm text-on-surface-variant">UPI ID (VPA)</label>
+            <input id="upi-pa" type="text" value="superhypersource@upi" placeholder="yourname@upi" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="flex flex-col gap-xs">
+              <label for="upi-pn" class="font-mono text-mono-sm text-on-surface-variant">PAYEE NAME</label>
+              <input id="upi-pn" type="text" value="SuperHyperStore" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="upi-am" class="font-mono text-mono-sm text-on-surface-variant">AMOUNT (₹ INR)</label>
+              <input id="upi-am" type="number" min="1" max="100000" value="50" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="upi-tn" class="font-mono text-mono-sm text-on-surface-variant">NOTE (OPTIONAL)</label>
+            <input id="upi-tn" type="text" value="SuperHyperStore 0% Tip" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- Preset Amount Chips -->
+        <div class="grid grid-cols-4 gap-sm">
           <button type="button" data-amount="50" class="tip-amt bg-surface-container-high text-on-surface border border-border-strong rounded-md py-sm font-mono text-mono-md tabular-nums cursor-pointer">₹50</button>
           <button type="button" data-amount="150" class="tip-amt bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-md py-sm font-mono text-mono-md tabular-nums hover:border-border-strong cursor-pointer">₹150</button>
           <button type="button" data-amount="500" class="tip-amt bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-md py-sm font-mono text-mono-md tabular-nums hover:border-border-strong cursor-pointer">₹500</button>
+          <button type="button" data-amount="1000" class="tip-amt bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-md py-sm font-mono text-mono-md tabular-nums hover:border-border-strong cursor-pointer">₹1000</button>
         </div>
 
-        <a id="send-tip-btn" href="upi://pay?pa=pocketllama%40upi&pn=PocketLlama%203.2&cu=INR&am=50" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-xl py-md hover:opacity-90 transition-opacity duration-fast ease-fast cursor-pointer">
+        <!-- Client-Side Scannable QR Code (Zero Server Leak) -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-lg flex flex-col items-center gap-sm">
+          <div class="bg-white rounded-md p-sm flex items-center justify-center">
+            <canvas id="upi-qr-canvas" width="184" height="184" aria-label="UPI payment QR code"></canvas>
+          </div>
+          <span id="qr-caption" class="font-mono text-mono-sm text-on-surface-variant text-center">Scan with GPay, PhonePe, Paytm, or BHIM</span>
+        </div>
+
+        <!-- Primary Pay Button -->
+        <a id="send-tip-btn" href="upi://pay?pa=superhypersource%40upi&pn=SuperHyperStore&cu=INR&am=50" class="w-full inline-flex items-center justify-center gap-sm bg-primary text-on-primary rounded-md px-xl py-md hover:opacity-90 cursor-pointer">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volunteer_activism</span>
-          <span class="font-label text-label-lg">Tip ₹50 via UPI</span>
+          <span class="font-label text-label-lg">Pay ₹50 via UPI App</span>
         </a>
 
+        <!-- Shareable Link + UPI-PG Launcher -->
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" id="copy-share-link-btn" class="inline-flex items-center justify-center gap-xs bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm font-label text-label-md hover:border-primary cursor-pointer">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">share</span>
+            <span>Copy Tip Link</span>
+          </button>
+          <a href="https://upipg.cit.org.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-xs bg-cyan-tint text-on-cyan-tint border border-secondary/30 rounded-md px-md py-sm font-label text-label-md hover:opacity-90">
+            <span>Open UPI-PG ↗</span>
+          </a>
+        </div>
+
+        <!-- Raw UPI URI -->
         <div class="bg-surface-container-low border border-outline-variant rounded-md p-sm flex items-center justify-between gap-sm">
-          <code id="upi-uri-preview" class="font-mono text-mono-sm text-on-surface-variant truncate">upi://pay?pa=pocketllama%40upi&amp;am=50&amp;cu=INR</code>
+          <code id="upi-uri-preview" class="font-mono text-mono-sm text-on-surface-variant truncate">upi://pay?pa=superhypersource%40upi&amp;am=50&amp;cu=INR</code>
           <button type="button" id="copy-upi-btn" class="font-mono text-mono-sm text-primary shrink-0 cursor-pointer">Copy</button>
         </div>
       </section>
 
-      <!-- AI-to-APK Starter Pipeline -->
-      <section class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+      <!-- UPI-PG Open Source Credit Card -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-lg flex flex-col gap-sm">
         <div class="flex items-center justify-between gap-sm">
-          <h2 class="font-headline text-title-md text-on-surface">AI-to-APK Starter</h2>
-          <span class="font-mono text-mono-sm text-on-violet-tint bg-violet-tint px-sm py-xs rounded-sm">AI STUDIO</span>
+          <h2 class="font-headline text-title-md text-on-surface">UPI-PG Integration</h2>
+          <span class="font-mono text-mono-sm text-on-violet-tint bg-violet-tint px-sm py-xs rounded-sm">MIT</span>
         </div>
         <p class="font-body text-body-sm text-on-surface-variant text-pretty">
-          Submit a Google AI Studio export to superhyperstore-starter. gitStream auto-merges verified PRs to apps.json.
+          QR generation runs client-side in your browser using <strong>1nsharma-labs/upi-pg</strong>'s direct NPCI UPI format. Want hosted dashboards and payment history? Open <a href="https://upipg.cit.org.in" target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">upipg.cit.org.in</a>.
         </p>
-        <a href="./converter.html" class="bg-surface-container-low border border-outline-variant rounded-md p-md flex items-center justify-between gap-sm hover:border-border-strong">
-          <div class="flex flex-col gap-xs min-w-0">
-            <span class="font-mono text-mono-md text-on-surface truncate">Open Universal Converter</span>
-            <span class="font-mono text-mono-sm text-on-emerald-tint">gitStream: Auto-merge ready</span>
-          </div>
-          <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">check_circle</span>
-        </a>
       </section>
     </main>
 
@@ -137,41 +183,72 @@
   <script>
     (function () {
       var dataApi = window.SuperHyperStoreData;
-      var tipBtn = document.getElementById("send-tip-btn");
-      var amts = document.querySelectorAll(".tip-amt");
       var creatorSel = document.getElementById("creator-select");
+      var paIn = document.getElementById("upi-pa");
+      var pnIn = document.getElementById("upi-pn");
+      var amIn = document.getElementById("upi-am");
+      var tnIn = document.getElementById("upi-tn");
+      var tipBtn = document.getElementById("send-tip-btn");
       var preview = document.getElementById("upi-uri-preview");
       var copyBtn = document.getElementById("copy-upi-btn");
-      var selectedAmt = "50";
+      var shareBtn = document.getElementById("copy-share-link-btn");
+      var canvas = document.getElementById("upi-qr-canvas");
+      var caption = document.getElementById("qr-caption");
+      var amts = document.querySelectorAll(".tip-amt");
+
+      function renderQr(uri) {
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          window.QRCode.toCanvas(canvas, uri, { width: 184, margin: 1, color: { dark: "#09090B", light: "#FFFFFF" } }, function (err) {
+            if (err && caption) caption.textContent = "Tap Pay button or copy UPI ID below";
+          });
+        } else if (caption) {
+          caption.textContent = "Tap Pay button or open UPI-PG for hosted QR";
+        }
+      }
 
       function updateIntent() {
-        var parts = (creatorSel.value || "pocketllama@upi|PocketLlama 3.2").split("|");
-        var uri = dataApi.buildUpiUri({
-          upiId: parts[0],
-          name: parts[1],
-          amount: selectedAmt,
-          note: "SuperHyperStore 0% Tip"
-        });
+        var pa = paIn.value.trim() || "superhypersource@upi";
+        var pn = pnIn.value.trim() || "SuperHyperStore";
+        var am = String(amIn.value || "").trim();
+        var tn = tnIn.value.trim() || "SuperHyperStore 0% Tip";
+
+        var uri = dataApi.buildUpiUri({ upiId: pa, name: pn, amount: am, note: tn });
         tipBtn.href = uri;
         preview.textContent = uri;
         var label = tipBtn.querySelector("span:last-child");
-        if (label) label.textContent = "Tip ₹" + selectedAmt + " via UPI";
+        if (label) label.textContent = am ? "Pay ₹" + am + " via UPI App" : "Pay via UPI App";
+
+        amts.forEach(function (b) {
+          var active = b.getAttribute("data-amount") === am;
+          b.className = active
+            ? "tip-amt bg-surface-container-high text-on-surface border border-border-strong rounded-md py-sm font-mono text-mono-md tabular-nums cursor-pointer"
+            : "tip-amt bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-md py-sm font-mono text-mono-md tabular-nums hover:border-border-strong cursor-pointer";
+        });
+
+        renderQr(uri);
       }
+
+      creatorSel.addEventListener("change", function () {
+        var parts = (creatorSel.value || "").split("|");
+        if (parts[0] && parts[0] !== "custom") {
+          paIn.value = parts[0];
+          pnIn.value = parts[1] || "SuperHyperStore";
+          updateIntent();
+        } else {
+          paIn.focus();
+        }
+      });
 
       amts.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          selectedAmt = btn.getAttribute("data-amount") || "50";
-          amts.forEach(function (b) {
-            var active = b === btn;
-            b.className = active
-              ? "tip-amt bg-surface-container-high text-on-surface border border-border-strong rounded-md py-sm font-mono text-mono-md tabular-nums cursor-pointer"
-              : "tip-amt bg-surface-container-low text-on-surface-variant border border-outline-variant rounded-md py-sm font-mono text-mono-md tabular-nums hover:border-border-strong cursor-pointer";
-          });
+          amIn.value = btn.getAttribute("data-amount") || "50";
           updateIntent();
         });
       });
 
-      creatorSel.addEventListener("change", updateIntent);
+      [paIn, pnIn, amIn, tnIn].forEach(function (el) {
+        el.addEventListener("input", updateIntent);
+      });
 
       copyBtn.addEventListener("click", function () {
         if (navigator.clipboard) navigator.clipboard.writeText(preview.textContent).catch(function () {});
@@ -179,7 +256,29 @@
         setTimeout(function () { copyBtn.textContent = "Copy"; }, 1200);
       });
 
+      shareBtn.addEventListener("click", function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set("pa", paIn.value.trim());
+        url.searchParams.set("pn", pnIn.value.trim());
+        if (amIn.value.trim()) url.searchParams.set("am", amIn.value.trim());
+        if (tnIn.value.trim()) url.searchParams.set("tn", tnIn.value.trim());
+        if (navigator.clipboard) navigator.clipboard.writeText(url.toString()).catch(function () {});
+        var lbl = shareBtn.querySelector("span:last-child");
+        if (lbl) {
+          lbl.textContent = "Link Copied!";
+          setTimeout(function () { lbl.textContent = "Copy Tip Link"; }, 1400);
+        }
+      });
+
+      // Hydrate from URL params (for shareable creator tipping links!)
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("pa")) { paIn.value = params.get("pa"); creatorSel.value = "custom|Custom Creator"; }
+      if (params.get("pn")) pnIn.value = params.get("pn");
+      if (params.get("am")) amIn.value = params.get("am");
+      if (params.get("tn")) tnIn.value = params.get("tn");
+
       updateIntent();
+      window.addEventListener("load", updateIntent);
     })();
   </script>
 </body>

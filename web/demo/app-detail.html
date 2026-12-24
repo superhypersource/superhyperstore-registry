@@ -202,11 +202,7 @@
 
         var upi = (activeApp.developer && activeApp.developer.upi_id) ? activeApp.developer.upi_id : "superhypersource@upi";
         document.getElementById("detail-upi").textContent = upi;
-        document.getElementById("detail-upi-btn").href = dataApi.buildUpiUri({
-          upiId: upi,
-          name: activeApp.name,
-          note: "Support " + activeApp.name + " on SuperHyperStore"
-        });
+        document.getElementById("detail-upi-btn").href = "./tipping.html?pa=" + encodeURIComponent(upi) + "&pn=" + encodeURIComponent(activeApp.name) + "&tn=" + encodeURIComponent("Support " + activeApp.name + " on SuperHyperStore");
       }
 
       var opts = document.querySelectorAll(".runtime-opt");
