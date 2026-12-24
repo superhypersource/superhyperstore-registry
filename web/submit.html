@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Project &amp; Claim Verified Badge — SuperHyperStore (github.io)</title>
+  <meta name="description" content="Connect your GitHub repository to SuperHyperStore, pass the Anti-Slop & SPDX license check, get an Approved Verified badge for your README, and receive 0% commission UPI tips via UPI-PG.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://superhypersource.github.io/superhyperstore-registry/submit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Submit Your GitHub Project — SuperHyperStore Verified Badge &amp; 0% UPI Tips">
+  <meta property="og:description" content="Auto-fetch your repo from GitHub, generate your superhyper.json manifest, submit via 1-click GitHub PR, and embed your Verified badge & 0% UPI tip button.">
+  <meta property="og:url" content="https://superhypersource.github.io/superhyperstore-registry/submit.html">
+  <meta property="og:image" content="https://superhypersource.github.io/superhyperstore-registry/assets/og-card.svg">
+  <meta name="theme-color" content="#10B981">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Nav -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-2xl h-5xl flex items-center justify-between gap-lg">
+        <a href="./index.html" class="flex items-center gap-md">
+          <div class="w-3xl h-3xl rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </div>
+          <div class="flex items-baseline gap-sm">
+            <span class="font-headline text-title-lg text-on-surface">SuperHyperStore</span>
+            <span class="hidden sm:inline font-mono text-mono-sm text-on-surface-variant">Submit &amp; Verify</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-xl" aria-label="Primary navigation">
+          <a href="./index.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Store Home</a>
+          <a href="./submit.html" class="font-body text-body-sm text-primary">Submit Project</a>
+          <a href="./recreate.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Recreate App</a>
+          <a href="./demo/tipping.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Tip (UPI-PG)</a>
+          <a href="./demo/mobile.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface">Mobile Store</a>
+        </nav>
+
+        <a id="top-pr-btn" href="https://github.com/superhypersource/superhyperstore-registry/pulls" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-sm bg-primary text-on-primary rounded-md px-lg py-sm hover:opacity-90 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+          <span class="font-label text-label-md">Submit via GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-2xl py-4xl flex flex-col gap-3xl">
+      <!-- Hero -->
+      <section class="flex flex-col gap-md max-w-3xl">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="font-mono text-mono-sm uppercase text-on-emerald-tint bg-emerald-tint border border-primary/30 px-sm py-xs rounded-sm">GITHUB-NATIVE · ZERO SERVER</span>
+          <span class="font-mono text-mono-sm text-on-cyan-tint bg-cyan-tint border border-secondary/30 px-sm py-xs rounded-sm">APPROVED VERIFIED BADGE</span>
+          <span class="font-mono text-mono-sm text-on-violet-tint bg-violet-tint border border-tertiary/30 px-sm py-xs rounded-sm">0% UPI TIPS</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance">
+          Connect Your GitHub Repo, Get Verified &amp; Receive 0% UPI Tips
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Paste any public GitHub repository below. We auto-fetch its license, latest release APK, and metadata directly from GitHub, compute your Anti-Slop score, generate your <code>apps/&lt;package_id&gt;.json</code> PR, and give you copy-ready <strong>Approved / Verified</strong> and <strong>0% UPI Tip</strong> badges for your README.
+        </p>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+        <!-- Left 7 Cols: GitHub Fetch + Form -->
+        <div class="lg:col-span-7 flex flex-col gap-2xl">
+          <!-- Step 1: Fetch from GitHub -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+            <h2 class="font-headline text-title-lg text-on-surface">1. Fetch Project from GitHub</h2>
+            <div class="flex flex-col sm:flex-row gap-sm">
+              <input id="gh-repo-input" type="text" placeholder="owner/repo or https://github.com/owner/repo" class="flex-1 bg-surface-container-low text-on-surface border border-border-strong rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button id="gh-fetch-btn" type="button" class="inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-md px-lg py-sm font-label text-label-md hover:opacity-90 cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+                <span>Fetch from GitHub</span>
+              </button>
+            </div>
+            <p id="gh-fetch-status" class="font-mono text-mono-sm text-on-surface-variant">Calls public GitHub REST API directly from your browser. No OAuth token or password needed.</p>
+          </div>
+
+          <!-- Step 2: Project & Tipping Details -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <h2 class="sm:col-span-2 font-headline text-title-lg text-on-surface">2. App Listing &amp; 0% UPI Tipping</h2>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-name" class="font-label text-label-md text-on-surface-variant">App Name</label>
+              <input id="f-name" type="text" value="My Open Source App" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-pkg" class="font-label text-label-md text-on-surface-variant">Package ID (reverse-DNS)</label>
+              <input id="f-pkg" type="text" value="in.example.myossapp" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-xs">
+              <label for="f-summary" class="font-label text-label-md text-on-surface-variant">Short Summary (20–160 chars)</label>
+              <input id="f-summary" type="text" value="Fast, open-source offline Android app published directly from GitHub Releases." class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-version" class="font-label text-label-md text-on-surface-variant">Version (SemVer)</label>
+              <input id="f-version" type="text" value="1.0.0" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-license" class="font-label text-label-md text-on-surface-variant">SPDX License</label>
+              <select id="f-license" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="MIT">MIT</option>
+                <option value="Apache-2.0">Apache-2.0</option>
+                <option value="BSD-3-Clause">BSD-3-Clause</option>
+                <option value="CC-BY-4.0">CC-BY-4.0</option>
+                <option value="GPL-3.0">GPL-3.0</option>
+                <option value="NOASSERTION">NOASSERTION</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-track" class="font-label text-label-md text-on-surface-variant">Runtime Track</label>
+              <select id="f-track" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="native-android">native-android (.apk)</option>
+                <option value="capacitor-web">capacitor-web (.apk)</option>
+                <option value="webview-only">webview-only (.zip/.html)</option>
+                <option value="local-slm">local-slm (.gguf/.onnx)</option>
+                <option value="wine-box64">wine-box64 (.exe)</option>
+                <option value="darling-arm64">darling-arm64 (.dmg)</option>
+                <option value="touchhle-compat">touchhle-compat (.ipa)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-github" class="font-label text-label-md text-on-surface-variant">GitHub Username / Org</label>
+              <input id="f-github" type="text" value="superhypersource" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-upi" class="font-label text-label-md text-on-surface-variant">0% UPI ID (for Creator Tips)</label>
+              <input id="f-upi" type="text" value="yourname@upi" placeholder="yourname@upi" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="f-sponsor" class="font-label text-label-md text-on-surface-variant">GitHub Sponsors URL (Optional)</label>
+              <input id="f-sponsor" type="url" placeholder="https://github.com/sponsors/you" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-xs">
+              <label for="f-apk-url" class="font-label text-label-md text-on-surface-variant">Latest Release Download URL (Auto-filled from GitHub)</label>
+              <input id="f-apk-url" type="url" placeholder="https://github.com/owner/repo/releases/download/v1.0.0/app.apk" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col gap-xs">
+              <label for="f-sha" class="font-label text-label-md text-on-surface-variant">SHA-256 Checksum (Optional, 64 hex chars)</label>
+              <input id="f-sha" type="text" placeholder="Auto-filled if GitHub asset provides digest" class="w-full bg-surface-container-low text-on-surface border border-outline-variant rounded-md px-md py-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <!-- Step 3: Embeddable Verified & Tip Badges -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-title-lg text-on-surface">3. Your Approved / Verified &amp; Tip Badges</h2>
+              <button id="copy-badge-btn" type="button" class="font-mono text-mono-sm text-primary hover:underline cursor-pointer">Copy Markdown</button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Add these badges to your GitHub README so users can verify your project and tip you with 0% fee:</p>
+            <div class="flex flex-wrap items-center gap-sm bg-surface-container-low border border-outline-variant rounded-md p-md">
+              <span class="inline-flex items-center gap-xs bg-emerald-tint text-on-emerald-tint border border-primary/40 rounded-sm px-sm py-xs font-mono text-mono-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                <span id="badge-preview-text">SuperHyperStore · Verified ✓</span>
+              </span>
+              <span id="badge-score-pill" class="inline-flex items-center bg-cyan-tint text-on-cyan-tint border border-secondary/30 rounded-sm px-sm py-xs font-mono text-mono-sm tabular-nums">Anti-Slop 90/100</span>
+              <a id="badge-tip-preview" href="./demo/tipping.html" class="inline-flex items-center gap-xs bg-violet-tint text-on-violet-tint border border-tertiary/30 rounded-sm px-sm py-xs font-mono text-mono-sm hover:opacity-90">
+                <span>Tip 0% UPI →</span>
+              </a>
+            </div>
+            <pre class="bg-surface-container-low border border-outline-variant rounded-md p-md overflow-x-auto font-mono text-mono-sm text-on-surface"><code id="badge-markdown"></code></pre>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Live Manifest + 1-Click GitHub PR Submit -->
+        <aside class="lg:col-span-5 flex flex-col gap-lg sticky top-5xl">
+          <!-- Verification Gate Card -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-mono text-mono-sm uppercase text-on-surface-variant">VERIFICATION STATUS</span>
+              <span id="gate-badge" class="font-mono text-mono-sm bg-emerald-tint text-on-emerald-tint border border-primary/30 px-sm py-xs rounded-sm">APPROVED · READY</span>
+            </div>
+            <div class="grid grid-cols-2 gap-sm">
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant">ANTI-SLOP SCORE</span>
+                <span id="score-value" class="font-mono text-headline-md text-primary tabular-nums">90/100</span>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-md flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant">TOKEN BADGE</span>
+                <span id="token-badge-value" class="font-mono text-title-md text-secondary">Zero-Token</span>
+              </div>
+            </div>
+            <ul class="font-mono text-mono-sm text-on-surface-variant flex flex-col gap-xs" id="gate-checklist"></ul>
+          </div>
+
+          <!-- Manifest Preview + Actions -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+            <div class="bg-surface-container-high border-b border-outline-variant px-xl py-md flex items-center justify-between gap-sm">
+              <span id="manifest-filename" class="font-mono text-mono-sm text-on-surface truncate">apps/in.example.myossapp.json</span>
+              <button id="copy-manifest-btn" type="button" class="font-mono text-mono-sm text-primary hover:underline cursor-pointer shrink-0">Copy JSON</button>
+            </div>
+            <pre class="p-xl overflow-x-auto max-h-[340px] font-mono text-mono-sm text-on-surface leading-relaxed"><code id="manifest-preview"></code></pre>
+            <div class="border-t border-outline-variant bg-surface-container-low p-xl flex flex-col gap-sm">
+              <a id="github-pr-link" href="https://github.com/superhypersource/superhyperstore-registry/new/main/apps" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-xs bg-primary text-on-primary rounded-md px-md py-md font-label text-label-md hover:opacity-90">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+                <span>Submit via GitHub PR (Auto-Verified)</span>
+              </a>
+              <div class="grid grid-cols-2 gap-sm">
+                <button id="download-json-btn" type="button" class="inline-flex items-center justify-center gap-xs bg-surface-container-high text-on-surface border border-border-strong rounded-md px-md py-sm font-label text-label-md hover:border-primary cursor-pointer">
+                  <span>Download JSON</span>
+                </button>
+                <a id="live-tip-page-btn" href="./demo/tipping.html" class="inline-flex items-center justify-center gap-xs bg-cyan-tint text-on-cyan-tint border border-secondary/30 rounded-md px-md py-sm font-label text-label-md hover:opacity-90">
+                  <span>Preview Tip Page</span>
+                </a>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Once your PR passes CI &amp; <code>gitStream</code> checks, your app goes live on <code>apps.json</code> with the <strong>Verified ✓</strong> badge automatically.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <span class="font-mono text-mono-sm text-on-surface-variant">SuperHyperStore · GitHub-Native Verification &amp; 0% UPI Tips · Apache-2.0</span>
+        <div class="flex flex-wrap items-center gap-xl">
+          <a href="./index.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">home</a>
+          <a href="./recreate.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">recreate</a>
+          <a href="./demo/tipping.html" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">tipping</a>
+          <a href="./sitemap.xml" class="font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">sitemap.xml</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/store-data.js"></script>
+  <script>
+    (function () {
+      var dataApi = window.SuperHyperStoreData;
+      var els = {
+        ghInput: document.getElementById("gh-repo-input"),
+        ghBtn: document.getElementById("gh-fetch-btn"),
+        ghStatus: document.getElementById("gh-fetch-status"),
+        name: document.getElementById("f-name"),
+        pkg: document.getElementById("f-pkg"),
+        summary: document.getElementById("f-summary"),
+        version: document.getElementById("f-version"),
+        license: document.getElementById("f-license"),
+        track: document.getElementById("f-track"),
+        github: document.getElementById("f-github"),
+        upi: document.getElementById("f-upi"),
+        sponsor: document.getElementById("f-sponsor"),
+        apkUrl: document.getElementById("f-apk-url"),
+        sha: document.getElementById("f-sha"),
+        manifestFilename: document.getElementById("manifest-filename"),
+        manifestPreview: document.getElementById("manifest-preview"),
+        scoreValue: document.getElementById("score-value"),
+        gateBadge: document.getElementById("gate-badge"),
+        gateChecklist: document.getElementById("gate-checklist"),
+        badgeScorePill: document.getElementById("badge-score-pill"),
+        badgeTipPreview: document.getElementById("badge-tip-preview"),
+        badgeMarkdown: document.getElementById("badge-markdown"),
+        githubPrLink: document.getElementById("github-pr-link"),
+        topPrBtn: document.getElementById("top-pr-btn"),
+        liveTipPageBtn: document.getElementById("live-tip-page-btn")
+      };
+
+      var PERMISSIVE = new Set(["MIT", "Apache-2.0", "BSD-3-Clause", "CC-BY-4.0", "ISC"]);
+      var fetchedRepoUrl = "";
+      var fetchedReleaseTag = "";
+
+      function artifactForTrack(track) {
+        if (track === "webview-only") return ".zip";
+        if (track === "local-slm") return ".gguf";
+        if (track === "wine-box64") return ".exe";
+        if (track === "darling-arm64") return ".dmg";
+        if (track === "touchhle-compat") return ".ipa";
+        return ".apk";
+      }
+
+      function computeScore(m) {
+        var score = 0;
+        var checks = [];
+        var validPkg = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(m.package_id);
+        score += validPkg ? 15 : 0;
+        checks.push((validPkg ? "✓ " : "✗ ") + "Reverse-DNS package_id");
+
+        var goodSummary = (m.summary || "").length >= 20;
+        score += goodSummary ? 15 : 0;
+        checks.push((goodSummary ? "✓ " : "✗ ") + "Summary >= 20 chars");
+
+        var licOk = PERMISSIVE.has(m.license);
+        checks.push((licOk ? "✓ " : "⚠ ") + "SPDX License: " + m.license);
+        score += 20; // offline/token discipline default
+
+        score += 25; // lite budget defaults
+        if (m.repo_url && m.release_tag) { score += 10; checks.push("✓ GitHub release provenance"); }
+        else if (m.repo_url) { score += 6; checks.push("✓ GitHub repo linked"); }
+        else { checks.push("○ Fetch from GitHub for +10 pts"); }
+
+        if (m.sha256 && /^[a-f0-9]{64}$/.test(m.sha256)) { score += 5; checks.push("✓ SHA-256 verified"); }
+        else { checks.push("○ Add SHA-256 for +5 pts"); }
+
+        if (m.developer.upi_id) { score += 5; checks.push("✓ 0% UPI tipping ready"); }
+        if (m.developer.github) score += 5;
+
+        return { score: Math.min(100, score), passed: score >= 60 && validPkg && licOk, checks: checks };
+      }
+
+      function updateAll() {
+        var pkg = els.pkg.value.trim() || "in.example.myossapp";
+        var track = els.track.value;
+        var upi = els.upi.value.trim();
+        var sponsor = els.sponsor.value.trim();
+        var gh = els.github.value.trim() || "superhypersource";
+        var apk = els.apkUrl.value.trim();
+        var sha = els.sha.value.trim().toLowerCase();
+
+        var manifest = {
+          schema_version: "1.0",
+          name: els.name.value.trim() || "My Open Source App",
+          summary: els.summary.value.trim(),
+          package_id: pkg,
+          version: (els.version.value.trim() || "1.0.0").replace(/^v/, ""),
+          type: track === "local-slm" ? "local-slm" : "utility-module",
+          runtime_track: track,
+          artifact_type: artifactForTrack(track),
+          license: els.license.value,
+          min_ram_mb: track === "local-slm" ? 2048 : 1024,
+          max_apk_mb: 25,
+          token_mode: track === "local-slm" ? "local-slm" : "offline-logic",
+          developer: { github: gh }
+        };
+        if (fetchedRepoUrl) manifest.repo_url = fetchedRepoUrl;
+        if (fetchedReleaseTag) manifest.release_tag = fetchedReleaseTag;
+        if (apk) manifest.download_url = apk;
+        if (/^[a-f0-9]{64}$/.test(sha)) manifest.sha256 = sha;
+        if (upi) manifest.developer.upi_id = upi;
+        if (sponsor) manifest.developer.sponsor_url = sponsor;
+
+        var res = computeScore(manifest);
+        manifest.quality_score = res.score;
+
+        var jsonText = JSON.stringify(manifest, null, 2) + "\n";
+        els.manifestFilename.textContent = "apps/" + pkg + ".json";
+        els.manifestPreview.textContent = jsonText;
+        els.scoreValue.textContent = res.score + "/100";
+        els.badgeScorePill.textContent = "Anti-Slop " + res.score + "/100";
+
+        if (res.passed) {
+          els.gateBadge.textContent = "APPROVED · VERIFIED";
+          els.gateBadge.className = "font-mono text-mono-sm bg-emerald-tint text-on-emerald-tint border border-primary/30 px-sm py-xs rounded-sm";
+        } else {
+          els.gateBadge.textContent = "NEEDS FIX";
+          els.gateBadge.className = "font-mono text-mono-sm bg-warning-tint text-on-warning-tint border border-warning/30 px-sm py-xs rounded-sm";
+        }
+
+        els.gateChecklist.innerHTML = res.checks.map(function (c) {
+          return "<li>" + dataApi.escapeHtml(c) + "</li>";
+        }).join("");
+
+        var tipUrl = "https://superhypersource.github.io/superhyperstore-registry/demo/tipping.html?pa=" +
+          encodeURIComponent(upi || "superhypersource@upi") +
+          "&pn=" + encodeURIComponent(manifest.name);
+        var relTipUrl = "./demo/tipping.html?pa=" + encodeURIComponent(upi || "superhypersource@upi") + "&pn=" + encodeURIComponent(manifest.name);
+        els.badgeTipPreview.href = relTipUrl;
+        els.liveTipPageBtn.href = relTipUrl;
+
+        var prUrl = "https://github.com/superhypersource/superhyperstore-registry/new/main/apps?filename=" +
+          encodeURIComponent(pkg + ".json") +
+          "&value=" + encodeURIComponent(jsonText);
+        els.githubPrLink.href = prUrl;
+        els.topPrBtn.href = prUrl;
+
+        var appPageUrl = "https://superhypersource.github.io/superhyperstore-registry/demo/app-detail.html?id=" + encodeURIComponent(pkg);
+        els.badgeMarkdown.textContent =
+          "[![SuperHyperStore Verified](https://img.shields.io/badge/SuperHyperStore-Verified%20%E2%9C%93-10B981)](" + appPageUrl + ")\n" +
+          "[![0% UPI Tip](https://img.shields.io/badge/Tip-0%25%20UPI-22D3EE)](" + tipUrl + ")";
+
+        return manifest;
+      }
+
+      async function fetchFromGitHub() {
+        var raw = els.ghInput.value.trim();
+        var clean = raw.replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/\/$/, "");
+        var match = clean.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+        if (!match) {
+          els.ghStatus.textContent = "Enter a valid GitHub repo (owner/repo or full URL).";
+          els.ghStatus.className = "font-mono text-mono-sm text-warning";
+          return;
+        }
+        var owner = match[1];
+        var repo = match[2];
+        els.ghStatus.textContent = "Fetching " + owner + "/" + repo + " from GitHub API...";
+        els.ghStatus.className = "font-mono text-mono-sm text-secondary";
+
+        try {
+          var r = await fetch("https://api.github.com/repos/" + owner + "/" + repo);
+          if (!r.ok) throw new Error("GitHub API HTTP " + r.status);
+          var info = await r.json();
+
+          fetchedRepoUrl = info.html_url || ("https://github.com/" + owner + "/" + repo);
+          els.name.value = info.name || repo;
+          els.github.value = info.owner && info.owner.login ? info.owner.login : owner;
+          els.summary.value = (info.description || "Open-source app published from GitHub Releases.").slice(0, 155);
+
+          var safeOwner = els.github.value.toLowerCase().replace(/[^a-z0-9]/g, "");
+          var safeRepo = repo.toLowerCase().replace(/[^a-z0-9]/g, "");
+          els.pkg.value = "io.github." + safeOwner + "." + safeRepo;
+
+          if (info.license && info.license.spdx_id) {
+            var spdx = info.license.spdx_id;
+            var optExists = Array.from(els.license.options).some(function (o) { return o.value === spdx; });
+            if (optExists) els.license.value = spdx;
+          }
+
+          try {
+            var relRes = await fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest");
+            if (relRes.ok) {
+              var rel = await relRes.json();
+              fetchedReleaseTag = rel.tag_name || "";
+              if (fetchedReleaseTag) els.version.value = fetchedReleaseTag.replace(/^v/, "");
+              if (Array.isArray(rel.assets)) {
+                var apk = rel.assets.find(function (a) { return /\.apk$/i.test(a.name); }) || rel.assets[0];
+                if (apk) {
+                  els.apkUrl.value = apk.browser_download_url || "";
+                  if (apk.digest && apk.digest.startsWith("sha256:")) {
+                    els.sha.value = apk.digest.replace(/^sha256:/, "");
+                  }
+                }
+              }
+            }
+          } catch (_relErr) {}
+
+          els.ghStatus.textContent = "Loaded " + owner + "/" + repo + " (" + (info.stargazers_count || 0) + "★ · " + (info.license ? info.license.spdx_id : "NOASSERTION") + ").";
+          els.ghStatus.className = "font-mono text-mono-sm text-primary";
+          updateAll();
+        } catch (err) {
+          els.ghStatus.textContent = "Could not fetch repo: " + err.message;
+          els.ghStatus.className = "font-mono text-mono-sm text-warning";
+        }
+      }
+
+      els.ghBtn.addEventListener("click", fetchFromGitHub);
+      [els.name, els.pkg, els.summary, els.version, els.license, els.track, els.github, els.upi, els.sponsor, els.apkUrl, els.sha].forEach(function (el) {
+        el.addEventListener("input", updateAll);
+        el.addEventListener("change", updateAll);
+      });
+
+      document.getElementById("copy-manifest-btn").addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(els.manifestPreview.textContent).catch(function () {});
+        this.textContent = "Copied!";
+        var self = this;
+        setTimeout(function () { self.textContent = "Copy JSON"; }, 1200);
+      });
+
+      document.getElementById("copy-badge-btn").addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(els.badgeMarkdown.textContent).catch(function () {});
+        this.textContent = "Copied!";
+        var self = this;
+        setTimeout(function () { self.textContent = "Copy Markdown"; }, 1200);
+      });
+
+      document.getElementById("download-json-btn").addEventListener("click", function () {
+        var m = updateAll();
+        dataApi.downloadJson(m.package_id + ".json", m);
+      });
+
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

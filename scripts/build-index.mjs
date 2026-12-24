@@ -101,6 +101,7 @@ async function collectWebAssets() {
   const demoFiles = (await readdir(demoDir)).filter((f) => f.endsWith(".html")).sort();
   const assets = [
     { src: path.join(WEB_DIR, "index.html"), dest: path.join(DIST_DIR, "index.html") },
+    { src: path.join(WEB_DIR, "submit.html"), dest: path.join(DIST_DIR, "submit.html") },
     { src: path.join(WEB_DIR, "recreate.html"), dest: path.join(DIST_DIR, "recreate.html") },
     { src: path.join(WEB_DIR, "converter.html"), dest: path.join(DIST_DIR, "converter.html") },
     { src: path.join(WEB_DIR, "404.html"), dest: path.join(DIST_DIR, "404.html") },

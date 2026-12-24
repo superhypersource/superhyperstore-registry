@@ -85,6 +85,7 @@ test("SEO assets, github.io canonical URL, and JSON-LD structured data are valid
     "web/manifest.webmanifest",
     "web/404.html",
     "web/recreate.html",
+    "web/submit.html",
     "web/catalog-seed.json",
     "web/assets/og-card.svg",
   ]) {
